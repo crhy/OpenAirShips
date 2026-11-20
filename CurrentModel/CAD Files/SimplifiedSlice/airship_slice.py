@@ -2226,9 +2226,15 @@ def junction(psi, theta, ovals, keep_side=0, rows=None):
     if g is None:
         return None
     ring = list(g.exterior.coords)[:-1]
-    per = g.exterior.length
-    pts = [g.exterior.interpolate(per * i / 80) for i in range(80)]    # even spacing
-    return [to_skin(p.x, p.y) for p in pts]
+    # f159 item 2: the outline keeps the polygon's OWN vertices and only spreads them
+    # to OUT_MESH (resample_ring), instead of being re-interpolated at 80 evenly spaced
+    # points. Two neighbouring cells clipped by one and the same curved keep-out boundary
+    # then carry one and the same polyline on that boundary, so their wall faces are the
+    # same surface; re-interpolating gives each cell its own chords of the curve, and the
+    # boolean leaves a 0.008-0.013 mm sliver where the two chord sets differ (the CR-10
+    # Pro's facet at the servo mount's ring blend, r 290 z 4-7 az -6..-8).
+    pts = resample_ring(ring, OUT_MESH)
+    return [to_skin(p[0], p[1]) for p in pts]
 
 
 def inset_wedge(inset, r):
@@ -2358,9 +2364,10 @@ def windows():
         if g is None:
             return None
         ring = list(g.exterior.coords)[:-1]
-        per = g.exterior.length
-        pts = [g.exterior.interpolate(per * i / 96) for i in range(96)]   # even spacing, as the oval's own
-        return [to_skin(p.x, p.y) for p in pts]
+        # f159 item 2: keep the polygon's vertices (see junction()); the chords of a curved
+        # keep-out boundary must be the same for every cell that shares it.
+        pts = resample_ring(ring, OUT_MESH)
+        return [to_skin(p[0], p[1]) for p in pts]
 
     cut = []
     for k in ovals:                               # the ovals, clipped first, like the junctions
