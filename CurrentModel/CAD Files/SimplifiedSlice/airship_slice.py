@@ -2163,17 +2163,17 @@ def clip_window(poly, psi, theta, to_uv, to_skin, sgn, others=(), tip=0.6):
         # wall between it and the oval beside it is the rib the band's bite stands RIB outside
         # of - but two bites can still leave the opened diamond with a NECK no wider than that
         # rib (the CR-10 Pro at 1.41: a chain of 0.000-0.038 mm2 faces at r 290.7 az 21.5
-        # z 17.5 by the far seam, and a self-intersecting mesh). Close the opened diamond at
-        # half a rib - erode then dilate by RIB / 2 - so no part of it is narrower than a rib
-        # anywhere, and keep the closed version: the grams it loses at the neck are worth less
-        # than the knife edge it would print.
+        # z 17.5 by the far seam, and a self-intersecting mesh). Ask the opened diamond to be
+        # ALREADY rib-wide: erode then dilate it by RIB / 2 and compare. If the closing changes
+        # the region - a neck narrower than a rib, a lobe about to pinch off - the junction is
+        # left filled rather than closed. Closing it would move a boundary the lattice's other
+        # clearances were measured against: at the bench it put an opened junction's wall 0.007 mm
+        # from the servo strip's own side face (build/f159/bench-r4.log), which is the same fault
+        # section 8 counts as a cut boundary landing on a face the part already has.
         closed_j = poly.buffer(-RIB / 2.0).buffer(RIB / 2.0)
-        if not closed_j.is_empty and closed_j.area >= MIN_OPEN_AREA:
-            for b_ in bitten:
-                closed_j = closed_j.difference(b_)
-            if not closed_j.is_empty and closed_j.area >= MIN_OPEN_AREA \
-                    and closed_j.buffer(-RIB / 2.0).area >= 0.4 * closed_j.area:
-                poly = closed_j
+        if closed_j.is_empty or abs(closed_j.area - poly.area) > 0.02 * poly.area \
+                or poly.symmetric_difference(closed_j).area > 0.02 * poly.area:
+            return None
         if poly.buffer(-RIB / 2.0).area < 0.4 * poly.area:
             return None
     # Close the boundary: erode then dilate by POLY_CLOSE. A notch or a spike

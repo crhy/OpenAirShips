@@ -1274,7 +1274,9 @@ What worked:
   `build/f158/selfint.py`) put the self-intersection at r 290.7, az 21.5, z 17.5 - the far seam -
   and `build/f159/facesseam.log` shows a chain of 0.000-0.038 mm2 Plane faces there: an opened
   half-diamond pinched to a point by two of its own keep-outs (the crest band's box and the
-  outlet's stem ring, 2.5 mm apart). The fix is the same one the lattice uses everywhere: close
-  the opened junction at half a rib (`poly.buffer(-RIB / 2).buffer(RIB / 2)` in `clip_window`'s
-  `others` branch) and require the closed region to keep a rib-wide core, so no wall an opened
-  diamond stands is narrower than `RIB` anywhere.
+  outlet's stem ring). The fix is to ask the opened diamond to be rib-wide ALREADY: erode then
+  dilate it by `RIB / 2` and compare, and leave the junction FILLED when that closing would change
+  the region. Closing it and keeping the result is the wrong fix - it moves a boundary the other
+  clearances were measured against, and at the bench it put an opened junction's wall 0.007 mm off
+  the servo strip's own side face (`build/f159/bench-r4.log`): section 8's rule that a cut boundary
+  may never land on a face the part already has.
