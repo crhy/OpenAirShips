@@ -21,15 +21,15 @@ Everything below is measured unless it says otherwise, and the task that measure
 
 - 0 INDEX: 20-50
 - 1 FRAMES: 51-124
-- 2 GENERATOR MAP: 361-496
-- 3 DESIGN RULES: 497-554
-- 4 JOINTS: 555-654
-- 5 LATTICE AND KEEP-OUTS: 655-753
-- 6 DUCTS, BULB, STEM, SERVO, BRACE: 754-861
-- 7 BUILD AND CHECK WORKFLOW: 862-906
-- 8 FAILURE MODES AND FIXES: 907-929
-- 9 rhY's REVIEW HISTORY: 930-1237
-- 10 LESSONS LOG: 921-1228
+- 2 GENERATOR MAP: 125-360
+- 3 DESIGN RULES: 361-496
+- 4 JOINTS: 497-554
+- 5 LATTICE AND KEEP-OUTS: 555-654
+- 6 DUCTS, BULB, STEM, SERVO, BRACE: 655-753
+- 7 BUILD AND CHECK WORKFLOW: 754-861
+- 8 FAILURE MODES AND FIXES: 862-906
+- 9 rhY's REVIEW HISTORY: 907-929
+- 10 LESSONS LOG: 930-1280
 
 Read first, by kind of edit:
 
@@ -1235,3 +1235,46 @@ Two faults f158 leaves open, measured not guessed:
   went 72.4 -> 60.2 g, so rhY's "shave it down 10 grams" is met and then some, but the gate is
   absolute. The next step measured here is not to shave the mount (it is at SF 3.13 with a 9.0 mm
   strip) but one more clipped cell, or `PAD_RING_CLEAR` back toward 2.0 mm.
+
+- **f159 open the half-diamonds, the blend facet, 0.2 g — see below.** R1 shipped
+  `SEAM_JUNCTION_OPEN` True; the CR-10 Pro went 60.2 -> 56.9 g, and the 0.013 mm facet at the
+  mount's blend is gone (wall min 0.471 mm, no facet under the 0.40 mm nozzle).
+
+## Summary: f159 before / after
+
+| | before (f158, parked) | after (f159) |
+|---|---|---|
+| CR-10 Pro slice (scale 1.41) | 48.58 cm3 = 60.2 g, 0.2 g over the 60.0 g gate | 45.92 cm3 = 56.9 g (`build/f159/cr10-r2.log`) |
+| wall minimum, CR-10 Pro | 0.013 mm at 1 facet, 0 mm2, by the ring blend | 0.471 mm, no facet under the nozzle, 0 under the layer |
+| thin blobs, CR-10 Pro | 0.013 mm at r 290 z 4 az -6 | none under 0.40 mm |
+| self-intersecting mesh at 1.41 | no | yes, at the far seam (r 290.7, az 21.5, z 17.5) where an opened half-diamond necks - see below |
+| seam junctions the band bites | shipped closed, `SEAM_JUNCTION_OPEN` False | open: `SEAM_JUNCTION_OPEN` True, closed at half a rib in `clip_window` |
+| lattice windows cut, 1.41 | 62 | 76 (the 14 seam junctions the duct bands bite) |
+| open skin area, 1.41 | 107072 mm2 | 113397 mm2 (`build/f159/layout.py`) |
+
+What worked:
+
+- **The 0.013 mm facet at the mount's ring blend was never a blend fault.** `windows()` and
+  `junction()` re-interpolated each clipped window's ring at 96 (oval) / 80 (junction) evenly
+  spaced points, so two cells sharing ONE curved keep-out boundary - and the grown servo-mount
+  clip is the only curved boundary a cell meets, at the blend - carried two different chord
+  polylines on that one curve. The boolean then leaves whatever the chords differ by: 0.008-0.013
+  mm. `resample_ring(ring, OUT_MESH)` keeps the polygon's own vertices and spreads them, so both
+  cells carry the same polyline, the two walls are one surface, and the facet is gone: CR-10 Pro
+  wall min 0.008 -> 0.471 mm and no facet under the 0.40 mm nozzle, bench unchanged at PASS.
+  The probes that found it: `build/f159/mountonly.py` (the mount's tool ALONE, no lattice:
+  0.0024 mm face pairs at the blend, so it is not a lattice interaction), `build/f159/layout.py`
+  (the lattice layout in one global skin frame: no pair of cut boundaries within 0.05 mm, so it
+  is not the layout), `build/f159/outlineprobe.py` (the blend's own outline is clean: no vertex
+  pair within 0.5 mm). Three negatives and a change of the discretization.
+- **R1's grams**: 14 seam junctions open, 6325 mm2 more skin windowed, 1.76 mm deep = 11.1 cm3,
+  60.2 -> 56.9 g. Item 3 is met with 3 g of margin, so `MIN_KEEP` and the strip-end lever that
+  f158 measured stay as they were.
+- **R1's leftover fault is a NECK, not a coincident face.** `build/f159/selfint.log` (run of
+  `build/f158/selfint.py`) put the self-intersection at r 290.7, az 21.5, z 17.5 - the far seam -
+  and `build/f159/facesseam.log` shows a chain of 0.000-0.038 mm2 Plane faces there: an opened
+  half-diamond pinched to a point by two of its own keep-outs (the crest band's box and the
+  outlet's stem ring, 2.5 mm apart). The fix is the same one the lattice uses everywhere: close
+  the opened junction at half a rib (`poly.buffer(-RIB / 2).buffer(RIB / 2)` in `clip_window`'s
+  `others` branch) and require the closed region to keep a rib-wide core, so no wall an opened
+  diamond stands is narrower than `RIB` anywhere.
