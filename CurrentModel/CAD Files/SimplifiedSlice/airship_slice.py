@@ -2159,6 +2159,23 @@ def clip_window(poly, psi, theta, to_uv, to_skin, sgn, others=(), tip=0.6):
             return None
         if poly.area < 0.6 * before:
             return None   # a neighbour window nibbling this one is the lattice's own layout
+        # f159 R1: an OPENED junction (SEAM_JUNCTION_OPEN) is a window like any other, and the
+        # wall between it and the oval beside it is the rib the band's bite stands RIB outside
+        # of - but two bites can still leave the opened diamond with a NECK no wider than that
+        # rib (the CR-10 Pro at 1.41: a chain of 0.000-0.038 mm2 faces at r 290.7 az 21.5
+        # z 17.5 by the far seam, and a self-intersecting mesh). Close the opened diamond at
+        # half a rib - erode then dilate by RIB / 2 - so no part of it is narrower than a rib
+        # anywhere, and keep the closed version: the grams it loses at the neck are worth less
+        # than the knife edge it would print.
+        closed_j = poly.buffer(-RIB / 2.0).buffer(RIB / 2.0)
+        if not closed_j.is_empty and closed_j.area >= MIN_OPEN_AREA:
+            for b_ in bitten:
+                closed_j = closed_j.difference(b_)
+            if not closed_j.is_empty and closed_j.area >= MIN_OPEN_AREA \
+                    and closed_j.buffer(-RIB / 2.0).area >= 0.4 * closed_j.area:
+                poly = closed_j
+        if poly.buffer(-RIB / 2.0).area < 0.4 * poly.area:
+            return None
     # Close the boundary: erode then dilate by POLY_CLOSE. A notch or a spike
     # narrower than 2*POLY_CLOSE is removed, so no cut can leave a tongue of skin
     # that thin standing in the hole. Ribs (RIB = 2.0 mm) and the webs between
