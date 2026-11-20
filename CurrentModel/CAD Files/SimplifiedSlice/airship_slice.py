@@ -139,9 +139,13 @@ BRACE_EDGE_CLEAR = 2.5   # mm the lattice's windows stand OUTSIDE the servo brac
                          # boundary on a face that is already there - the sliver issue #36 counts -
                          # so windows stop at BRACE_W / 2 + BRACE_EDGE_CLEAR from the equator and
                          # the brace's own faces stand BRACE_EDGE_CLEAR inside uncut skin.
-SEAM_JUNCTION_OPEN = False   # f158 R1: open the junction a duct's crest band bites (see
-                         #   clip_window). False = shipped closed: at 1.41 it leaves a 0.0248 mm
-                         #   pair and 4 self-intersecting facet pairs beside the mount's plate.
+SEAM_JUNCTION_OPEN = True    # f159 R1: open the junction a duct's crest band bites (see
+                         #   clip_window). f158 shipped this False with the machinery in: the
+                         #   junction's bite stands RIB further out of the band than a cell's, so
+                         #   the wall between the opened diamond and its two ovals is a rib, not a
+                         #   line. rhY 2026-11-19 (crop 12): "The half diamonds by the ducts need
+                         #   to be emptied for weight. Clip them by the ducts and the other
+                         #   clearance and open them up, instead of filling them all."
 MOUNT_KEEP = 0.6         # f158 B: a cell the servo mount's keep-out CROSSes is a CLIPPED window
                          #   unless the mount takes more than this of it, in which case the cell
                          #   stays filled. A cell the mount covers WHOLLY is cut as an ordinary
