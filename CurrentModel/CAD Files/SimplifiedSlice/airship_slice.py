@@ -2147,12 +2147,18 @@ def clip_window(poly, psi, theta, to_uv, to_skin, sgn, others=(), tip=0.6):
                     pass            # wholly under the plate, every wall clear of its face
                 else:
                     clipper = actg if bite.contains(poly) else bite
+                    under = bite.contains(poly)   # wholly under the GROWN ring: the mount's
+                    # plate closes what the clip removes, so the cell stays a window (that is
+                    # what f158/f159 cut as an ordinary window); the MOUNT_KEEP fill is for a
+                    # cell the mount's edge really CROSSes, where the crescent left is skin.
+                    # Leaving it solid under the plate is +3.5 cm3 of skin at 1.41, and the
+                    # CR-10 Pro's 60 g gate is the difference (build/f162/rebuild-r1.log).
                     before = poly.area
                     poly = poly.difference(clipper)
                     if poly.is_empty:
                         return None
-                    if (before - poly.area > MOUNT_KEEP * cell
-                            or poly.area < (1.0 - MIN_KEEP) * cell):
+                    if not under and (before - poly.area > MOUNT_KEEP * cell
+                                      or poly.area < (1.0 - MIN_KEEP) * cell):
                         return None  # the mount covers most of this cell: leave it solid
                     bitten.append(clipper)
     # What a clip leaves must still be printable: a window narrower than the nozzle cannot
@@ -2258,18 +2264,18 @@ def junction(psi, theta, ovals, keep_side=0, rows=None):
         # layout.py measured junc r6 & r7 az -22 sharing 492.89 mm2 at 1.41 (and r5 & r6 at
         # 1.0) - the same opening cut twice, and at 1.41 that is where the mesh self-
         # intersected. A seam junction now keeps only the cell ABOVE its own rib (an end
-        # rib already keeps its one-sided cell), so every strip is claimed once: the two
-        # halves of a diamond MEET along the rib line - a coordinate v-line in both frames,
-        # so their walls coincide exactly and the two cuts join into one window, the same
-        # idiom f151 uses where a cell's halves join across a seam plane. (Standing
-        # RIB / 2 off each rib line instead filled eight seam windows and the CR-10 Pro
-        # came back at 60.6 g: build/f162/rebuild-r1.log.)
+        # rib keeps its one-sided cell), and stands RIB / 2 off each rib line that ends
+        # it, so the web between two seam junctions is RIB wide and no two cut boundaries
+        # touch. Each strip is then claimed once, and the strip under the first rib is the
+        # first rib's own cell.
         if abs(abs(theta) - lattice_band()[2]) < 1e-9:
             if (rows[0] - psi) * (rows[1] - psi) < -1e-12:
                 v_up = sgn * (rows[1] - psi) * ds
-                v0, v1 = sorted((0.0, v_up))
+                m1 = RIB / 2.0 * (1.0 if v_up > 0 else -1.0)
+                v0, v1 = sorted((m1, v_up - m1))
             else:
-                v0, v1 = vv
+                far = vv[1] if abs(vv[0]) < 1e-9 else vv[0]
+                v0, v1 = sorted((0.0, far - (RIB / 2.0 if far > 0 else -RIB / 2.0)))
             region = region.intersection(box(-reach, v0, reach, v1))
             if region.is_empty:
                 return None
