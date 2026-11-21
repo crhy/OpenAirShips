@@ -107,15 +107,13 @@ for scale in scales:
             if region.is_empty:
                 continue
             # f162 item 3 (mirror of junction()): a seam junction claims only the cell
-            # above its own rib and stands RIB/2 off the rib lines ending it.
+            # above its own rib; halves meet at the rib line and join.
             if abs(abs(math.radians(th)) - m.lattice_band()[2]) < 1e-9:
                 if (rows[max(j - 1, 0)] - psi) * (rows[min(j + 1, nrows)] - psi) < -1e-12:
                     v_up = sgn * (rows[min(j + 1, nrows)] - psi) * m.ds_dpsi(psi)
-                    mm = m.RIB / 2.0 * (1.0 if v_up > 0 else -1.0)
-                    v0, v1 = sorted((mm, v_up - mm))
+                    v0, v1 = sorted((0.0, v_up))
                 else:
-                    far = vv[1] if abs(vv[0]) < 1e-9 else vv[0]
-                    v0, v1 = sorted((0.0, far - (m.RIB / 2.0 if far > 0 else -m.RIB / 2.0)))
+                    v0, v1 = vv
                 region = region.intersection(box(-reach, v0, reach, v1))
                 if region.is_empty:
                     continue
@@ -183,9 +181,8 @@ for scale in scales:
         "%.2f/%.1f" % (math.degrees(psi), m.ellipse_arc(0.0, psi)) for psi in rows))
 
     names = {n for n, _ in exact}
-    pairsets = [(("junc r%d az -22" % a, "junc r%d az -22" % b),
-                 ("junc r%d az +22" % a, "junc r%d az +22" % b))
-                for a, b in ((6, 7), (5, 6))]
+    pairsets = [("junc r%d az %s" % (a, s), "junc r%d az %s" % (b, s))
+                for a, b in ((6, 7), (5, 6)) for s in ("-22", "+22")]
     for na, nb in [ps for ps in pairsets if ps[0] in names and ps[1] in names]:
         pa = [p for p in exact if p[0] == na][0][1]
         pb = [p for p in exact if p[0] == nb][0][1]

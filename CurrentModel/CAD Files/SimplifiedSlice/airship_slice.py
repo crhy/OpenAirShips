@@ -2258,18 +2258,18 @@ def junction(psi, theta, ovals, keep_side=0, rows=None):
         # layout.py measured junc r6 & r7 az -22 sharing 492.89 mm2 at 1.41 (and r5 & r6 at
         # 1.0) - the same opening cut twice, and at 1.41 that is where the mesh self-
         # intersected. A seam junction now keeps only the cell ABOVE its own rib (an end
-        # rib keeps its one-sided cell), and stands RIB / 2 off each rib line that ends
-        # it, so the web between two seam junctions is RIB wide and no two cut boundaries
-        # touch. Each strip is then claimed once, and the strip under the first rib is the
-        # first rib's own cell.
+        # rib already keeps its one-sided cell), so every strip is claimed once: the two
+        # halves of a diamond MEET along the rib line - a coordinate v-line in both frames,
+        # so their walls coincide exactly and the two cuts join into one window, the same
+        # idiom f151 uses where a cell's halves join across a seam plane. (Standing
+        # RIB / 2 off each rib line instead filled eight seam windows and the CR-10 Pro
+        # came back at 60.6 g: build/f162/rebuild-r1.log.)
         if abs(abs(theta) - lattice_band()[2]) < 1e-9:
             if (rows[0] - psi) * (rows[1] - psi) < -1e-12:
                 v_up = sgn * (rows[1] - psi) * ds
-                m1 = RIB / 2.0 * (1.0 if v_up > 0 else -1.0)
-                v0, v1 = sorted((m1, v_up - m1))
+                v0, v1 = sorted((0.0, v_up))
             else:
-                far = vv[1] if abs(vv[0]) < 1e-9 else vv[0]
-                v0, v1 = sorted((0.0, far - (RIB / 2.0 if far > 0 else -RIB / 2.0)))
+                v0, v1 = vv
             region = region.intersection(box(-reach, v0, reach, v1))
             if region.is_empty:
                 return None
