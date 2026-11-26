@@ -20,16 +20,16 @@ Everything below is measured unless it says otherwise, and the task that measure
 ## 0 INDEX
 
 - 0 INDEX: 20-50
-- 1 FRAMES: 51-124
-- 2 GENERATOR MAP: 125-332
-- 3 DESIGN RULES: 333-437
-- 4 JOINTS: 438-495
-- 5 LATTICE AND KEEP-OUTS: 496-573
-- 6 DUCTS, BULB, STEM, SERVO, BRACE: 574-646
-- 7 BUILD AND CHECK WORKFLOW: 647-754
-- 8 FAILURE MODES AND FIXES: 755-787
-- 9 rhY's REVIEW HISTORY: 788-808
-- 10 LESSONS LOG: 809-966
+- 1 FRAMES: 51-131
+- 2 GENERATOR MAP: 132-339
+- 3 DESIGN RULES: 340-444
+- 4 JOINTS: 445-502
+- 5 LATTICE AND KEEP-OUTS: 503-580
+- 6 DUCTS, BULB, STEM, SERVO, BRACE: 581-653
+- 7 BUILD AND CHECK WORKFLOW: 654-771
+- 8 FAILURE MODES AND FIXES: 772-804
+- 9 rhY's REVIEW HISTORY: 805-825
+- 10 LESSONS LOG: 826-1017
 
 Read first, by kind of edit:
 
@@ -72,6 +72,13 @@ Read first, by kind of edit:
 - Curvature: the skin's smallest radius of curvature is `B * B / A` = 52 mm at the equator. Any
   straight chord of length c sags `c*c / (8 * 52)`: a 38 mm chord sags 3.5 mm. That single number
   caused the 16 loose plates in the windows (f117) and is why `CUT_MESH` is 3.0 mm.
+- **The exterior-envelope gate is analytic, not visual** (`cr10-envelope`):
+  `Analysis/check_ellipsoid.py` proves two independent properties of the release STEP. First, every
+  tessellated point of every feature stays inside `rho^2 / A^2 + z^2 / B^2 = 1`. Second, the
+  underlying surfaces of the three trimmed exterior-skin faces lie on that equation to 1e-6 mm, so
+  a faceted or merely close replacement cannot pass. At CR-10 Pro scale 1.41, A = 292.948650 mm,
+  B = 146.640000 mm, analytic error is 0.000000000 mm, and the largest positive tessellation
+  residual is 0.000021652 mm (numerical noise, under the 0.001 mm containment gate).
 
 ### 1.2 Seams and the slice's own faces
 
@@ -691,6 +698,16 @@ commands above are the whole thing, so write your own wrapper in your own build 
     nice -n 10 flatpak run --command=freecadcmd org.freecad.FreeCAD \
         CurrentModel/Analysis/check_outputs.py --pass "--only print --filter 8T.stl"
 
+For the CR-10 Pro release, run the exact exterior-envelope gate as well:
+
+    flatpak run --command=freecadcmd org.freecad.FreeCAD \
+        CurrentModel/Analysis/check_ellipsoid.py --pass "--scale 1.41"
+
+If the shell running these commands is itself inside a Flatpak (as VSCodium is on rhY's machine),
+prefix either command with `flatpak-spawn --host`. The envelope checker requires one valid solid,
+the expected three analytic exterior faces, no sampled exterior-surface error over 1e-6 mm, and no
+tessellated point more than 0.001 mm outside the prescribed ellipsoid.
+
 `freecadcmd` swallows anything that looks like an option unless it follows `--pass`, and it tries
 to open every other bare argument as a file, so **all of the checker's own arguments go in one
 quoted string after `--pass`**. A path with a space inside that string needs inner quotes (the
@@ -929,13 +946,13 @@ the branch was parked (its changes may still be inherited by the next task).
 - **f154 servo pad far edge — OK** (both slices pass: bench wall min 0.422 mm, CR-10 Pro 0.536 mm,
   0 facets under the 0.40 mm nozzle at either size, 1 part each, the same 4 joints, 37.7 g and 55.1 g).
   f151's diagnosis was wrong and the probes that showed it are in `build/f154/`: the 0.033 mm facet is
-  a **degenerate cap triangle of the pad's own tool** (`padonly.py` builds `servo_pad()` alone, no
+  a **degenerate cap triangle of the pad's own tool** (`build/f154/padonly.py` builds `servo_pad()` alone, no
   lattice, and finds the same 0.027 mm2 faces at both scales), made because one of `skin_cutter()`'s
-  tile grid lines passed within 0.04 mm of an outline vertex (`tileprobe.py`). Fixed with `TILE_EDGE`;
+  tile grid lines passed within 0.04 mm of an outline vertex (`build/f154/tileprobe.py`). Fixed with `TILE_EDGE`;
   the pad's far edge was also trimmed to `SERVO_BRACKET_L / 2` + `PAD_EDGE_CLEAR`, and
   `outline_rib_clear()` with `PAD_RIB_CLEAR` is the general 0.3 mm rule, measured against the window
   outlines `windows()` now caches in `_WIN_OUTLINES`. Worked: reproduce the checker's own ray
-  (`wallpair.py`) before believing the previous task's theory, and build the suspect tool by itself.
+  (`build/f154/wallpair.py`) before believing the previous task's theory, and build the suspect tool by itself.
   Differently: a facet that only appears at one scale is not automatically a scale interaction - it
   can be the same bad facet, exposed at one size and buried at the other. And do not tune a feature's
   size to satisfy a clearance rule without re-running the wall map: f154's first scoring grew the pad
@@ -964,3 +981,37 @@ the branch was parked (its changes may still be inherited by the next task).
   weight, fixed by 200-300 Pa plus a 10 mm bond band) and whether LW-PLA really prints at 0.60
   g/cm3 (at 0.80 the +250 g margin becomes +149 g). And one 0.1 mm pinhole in a seam leaks 20 L/day
   of H2, ~100x the whole film's permeation: seal the seams before believing any datasheet.
+- **f156 review geometry — PARKED/experimental, not in main.** Filled the half-open seam diamonds,
+  narrowed the excess solid skin beside each duct and proved the duct streak was tessellation sag,
+  then prototyped a flush waisted servo mount. The mount remained 12.5 g heavier at CR-10 scale and
+  left 0.005-0.008 mm wall readings, so it was correctly not released. Lesson: validate a new fused
+  tool by itself before paying for a full slice rebuild.
+- **f158 mount sliver and mass — PARKED/experimental, not in main.** Replaced the two-depth waisted
+  mount with one compact ring-to-strip tool and recovered most of f156's mass, but the CR-10 slice
+  was still 60.2 g and retained one 0.013 mm zero-area blend facet. Widening clearances made the mesh
+  sound but showed that shaving a load-bearing mount is the wrong place to recover the final grams.
+- **f159 ring-blend study — PARKED/experimental, not in main.** Found that separately interpolating
+  a shared curved cutter boundary leaves different chords and a 0.008-0.013 mm boolean sliver;
+  resampling the boundary once removed that class of fault. Opening duct-seam junctions saved mass
+  but double-claimed the shared strip and produced a self-intersecting CR-10 mesh.
+- **f162 shared-boundary curve — PARKED/experimental, not in main.** Claim-once seam openings with
+  a full rib web made both print sizes watertight and removed self-intersections, but the resulting
+  CR-10 slice was 48,849 mm3 / 60.6 g, missing the branch's 60.0 g target by 0.6 g. Attempts to make
+  adjacent cut boundaries meet recreated 0.005-0.010 mm walls and open edges.
+- **f167 closed-seam mass trial — PARKED/experimental, not in main.** Closing the seam junctions
+  raised the CR-10 slice to 49.74 cm3 / 61.6 g and brought back 0.005/0.011 mm blend facets, although
+  the bench slice passed. Lesson: closing a zero-width shared-boundary problem is robust at bench
+  scale but is not a free topology or mass fix at 1.41 scale.
+- **f170 CR-10 mass sweep — PARKED/experimental, not in main.** Proved that lowering MIN_KEEP closes
+  cells rather than opening them; 0.49, 0.47 and 0.45 all left the CR-10 volume unchanged at
+  48,849 mm3 / 60.6 g. The remaining filled cells were owned by the mount or the required seam
+  guards, so the requested 60.0 g branch gate had no legal cell-opening lever.
+- **cr10-envelope release audit — OK.** No geometry constants changed: the checked-in CR-10 Pro
+  source and artifacts already contain f152's 9.0 x 2.5 mm, SF 3.13 brace and f154's clean pad
+  cutter. FreeCAD 1.1.4 reports the FCStd, STEP, STL and joint map all PASS: one valid/watertight
+  solid, no self-intersections, 45,076 mm3 STL volume versus 45,080 mm3 BREP, 271 x 290 x 206 mm
+  print bounds, minimum measured wall 0.433 mm, and zero sampled facets under the 0.40 mm nozzle or
+  0.20 mm layer. Added `Analysis/check_ellipsoid.py` so exterior conformance is now a release gate,
+  not a one-off inspection: 3 exact ellipsoid faces, zero analytic deviation at 27 surface samples,
+  and 0.000021652 mm maximum positive tessellation residual. Updated the SimplifiedSlice README,
+  which still described f151's failed 6.0 x 3.0 mm model instead of the files that actually ship.
