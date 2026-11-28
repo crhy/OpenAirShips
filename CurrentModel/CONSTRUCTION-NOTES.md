@@ -29,7 +29,7 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 638-768
 - 8 FAILURE MODES AND FIXES: 769-801
 - 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1032
+- 10 LESSONS LOG: 824-1042
 
 Read first, by kind of edit:
 
@@ -1030,3 +1030,13 @@ the branch was parked (its changes may still be inherited by the next task).
   zero boundary, non-manifold or degenerate faces; its volume is within 0.1 % of STEP. Worked:
   change the unsupported topology while preserving the clean base, wall, keep-outs and web width.
   A slicer preview must still certify three continuous paths before the physical coupon is printed.
+- **f173 full-scale pointed-lattice STL — OK.** The user waived the physical coupon and requested
+  the full component. Regenerated the tagged 8T scale-1.41 source: STEP re-import is one valid
+  50,694.127 mm3 solid with 14,862 faces. The documented print pose and 0.015/0.05 tessellation
+  produced a 254,460-facet STL: one watertight, consistently wound volume with zero boundary,
+  non-manifold or degenerate faces, 50,354.173 mm3 mesh volume, and 271.047 x 289.603 x 206.413 mm
+  bounds. Worked: validate the exact solid and independently reload and weld the final promoted
+  STL, including a byte-for-byte checksum check. Differently: the recovered workstation has no
+  FreeCAD executable, so `make_fcstd.py`, the FreeCAD self-intersection gate, and FCStd regeneration
+  remain deferred; a time-limited VTK audit found no nonadjacent intersections in its first 50,000
+  of 254,460 facets but did not complete and is not a substitute for that release gate.
