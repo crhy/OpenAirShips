@@ -29,7 +29,7 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 638-768
 - 8 FAILURE MODES AND FIXES: 769-801
 - 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1042
+- 10 LESSONS LOG: 824-1060
 
 Read first, by kind of edit:
 
@@ -1040,3 +1040,21 @@ the branch was parked (its changes may still be inherited by the next task).
   FreeCAD executable, so `make_fcstd.py`, the FreeCAD self-intersection gate, and FCStd regeneration
   remain deferred; a time-limited VTK audit found no nonadjacent intersections in its first 50,000
   of 254,460 facets but did not complete and is not a substitute for that release gate.
+- **c03 Forma (wrong-nebula/forma) evaluated for our CAD, renders and the UE level — SKIP.** Forma
+  is a two-day-old agent-authored GPL Rust polyhedral **mesh** engine for agents (booleans, bevel,
+  loft, CLI/WASM/MCP, a 4 ms zero-GPU 4-view PNG renderer), not a B-rep CAD and not a Blender
+  rewrite: no analytic surfaces, fillets or constraints, STEP is export-only and faceted, and it
+  cannot read .blend, .step, .fbx or .usd. Import is .glb/.obj/.stl hard-capped at 32 MB and
+  200,000 faces, which is below our 254,460-facet CR-10 STL and every airship_*.glb (valley 6.8 MB,
+  hull 58 MB, lower1 921 MB, main 1.2 GB), so it reaches none of the five places we make geometry.
+  Measured on this machine with the shipped WASM (no Rust toolchain, root filesystem at 100 %): a
+  20 mm cube with a Ø5 mm hole in 0.23 s and 80.8 MB, volume 7,608.421 mm3 and a 48-gon hole 0.011
+  mm out of round, against FreeCAD 1.1.4 at 2.0 s / 19.1 MB and CadQuery at 1.2 s / 469.7 MB, both
+  exactly 7,607.301 mm3. Their README contradicts the circulated numbers (530x smaller, 16-36x less
+  RAM, 50x in one report and 77x in another, 15.47x from one n=1 row, aggregate 3.49x tokens). No
+  Blender is installed here, so the pipeline baseline came from rhY's own export log (37.95 s for
+  the 921 MB lower1 glb, Blender 5.2.0 LTS, not 5.3). Lesson: check the kernel (mesh or B-rep) and
+  the hard import caps before believing a benchmark table — an agent-first engine can beat our
+  renderers on latency and still be useless for a keep-out B-rep pipeline. Full write-up with the
+  claim-by-claim verdicts in `docs/research/forma.md`; mesh-level checks stay on
+  `Analysis/check_outputs.py`.
