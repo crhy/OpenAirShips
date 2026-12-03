@@ -6,3 +6,4 @@ node_modules/
 *.FCBak
 __pycache__/
 CurrentModel/Analysis/build/
+.build/
