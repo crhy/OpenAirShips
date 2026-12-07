@@ -29,8 +29,8 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 639-769
 - 8 FAILURE MODES AND FIXES: 770-802
 - 9 rhY's REVIEW HISTORY: 803-824
-- 10 LESSONS LOG: 825-1121
-- 11 CHECKS — CAD, not STL: 1122-1160
+- 10 LESSONS LOG: 825-1134
+- 11 CHECKS — CAD, not STL: 1135-1173
 
 Read first, by kind of edit:
 
@@ -1072,6 +1072,19 @@ the branch was parked (its changes may still be inherited by the next task).
   the mesh checker (check_outputs.py) says PASS while the B-rep is full of slivers —
   check the CAD before tessellating, every task, section 11.
 
+- **mg-openairships combine 7 passed-but-unmerged branches - OK.** Merged f006-openairships-site-links,
+  f076-openairships-printed-mass-budget, f075-openairships-merge-cad-and-prints,
+  f155-openairships-float-design-study, f158-openairships-mount-sliver-weight-duct-band,
+  c01-openairships-cad-review and c02-openairships-cad-check onto origin/main, one merge commit each,
+  oldest first, none skipped. main had already absorbed the f148-f158 design work by squash (92e70ce,
+  8c3224c) and released past it (4464f71, 4589452, 81f2810), so every both-sides conflict in the
+  generator, the manual and the CAD/print artifacts resolved to main's newer side after verifying it is
+  a superset (airship_slice.py top-level names, manual task coverage, released CR-10 Pro files). The
+  branches' unique contributions were kept, not dropped: f006's site links, f076's print-mass budget,
+  f075's build probes, f158's check_flush.py and the f156/f158 before-after summaries, c01's CAD review,
+  c02's CAD B-rep checker, fixed views and section 11. f158's regenerated plain-slice artifacts win where
+  main had not touched them since its base. No test was dropped, weakened or edited; the notes checker
+  passes on the merged manual.
 
 ## Summary: f156 before / after
 
