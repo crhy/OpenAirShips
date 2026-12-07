@@ -29,7 +29,7 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 638-768
 - 8 FAILURE MODES AND FIXES: 769-801
 - 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1060
+- 10 LESSONS LOG: 824-1078
 
 Read first, by kind of edit:
 
@@ -1056,5 +1056,23 @@ the branch was parked (its changes may still be inherited by the next task).
   the 921 MB lower1 glb, Blender 5.2.0 LTS, not 5.3). Lesson: check the kernel (mesh or B-rep) and
   the hard import caps before believing a benchmark table — an agent-first engine can beat our
   renderers on latency and still be useless for a keep-out B-rep pipeline. Full write-up with the
-  claim-by-claim verdicts in `docs/research/forma.md`; mesh-level checks stay on
+  claim-by-claim   verdicts in `docs/research/forma.md`; mesh-level checks stay on
   `Analysis/check_outputs.py`.
+- **c04 Procedura (SpatiaOS/procedura) evaluated for our CAD, renders and the UE level — SKIP.**
+  Procedura is a single-author agentic pipeline (8 commits, one author, zero releases, dormant
+  since 2026-10-20) that turns a prompt or reference image into an editable OpenSCAD program for
+  one articulated prop — part-by-part draft, refine loop, FDM peg/socket assembly features,
+  Blender PBR paint, USD/URDF motion — and since 2026-10-20 runs inside Codex/Claude Code over MCP
+  with exactly 2 tools on the session's model. It has no STEP anywhere, rewrites every shipped
+  .obj/.stl to a unit bounding box in place (its src/mesh/normalize.ts), reads no .blend or .step,
+  exports no glb/FBX and carries no terrain or scene code, so it reaches none of the places we make
+  geometry. Measured on this machine (OpenSCAD 2026.12.07 Manifold snapshot in the git-ignored
+  .build/): the c03 test part — 20 mm cube, Ø5 mm hole, scaffold $fn = 128 — compiles in 0.02 s
+  wall / 65.4 MB RSS, watertight genus-1, volume 7,607.459 mm3 (+0.002 % over the exact
+  7,607.301), hole a 128-gon 0.0015 mm out of round (7x better than Forma's 48-gon, still not
+  analytic; FreeCAD 2.0 s / 19.1 MB and CadQuery 1.2 s / 469.7 MB are exact). Their own MCP runs:
+  22-26-part props in 4.5-5 h each on Opus 5.5. Lesson: the speed worth keeping is the kernel, not
+  the agent — the raw Manifold OpenSCAD binary is the reusable find; the agentic layer adds hours
+  of LLM work and unit-normalized meshes we can neither print nor ship. Full write-up with the
+  claim-by-claim verdicts in `docs/research/procedura.md`; CAD, renders and the UE pipeline stay
+  as they are.
