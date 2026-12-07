@@ -29,7 +29,7 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 638-768
 - 8 FAILURE MODES AND FIXES: 769-801
 - 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1060
+- 10 LESSONS LOG: 824-1106
 
 Read first, by kind of edit:
 
@@ -1058,3 +1058,49 @@ the branch was parked (its changes may still be inherited by the next task).
   renderers on latency and still be useless for a keep-out B-rep pipeline. Full write-up with the
   claim-by-claim verdicts in `docs/research/forma.md`; mesh-level checks stay on
   `Analysis/check_outputs.py`.
+
+## Summary: f156 before / after
+
+| | before (main 8c3224c, f154) | after (f156) |
+|---|---|---|
+| bench 8T slice | 30.76 cm3 = 38.1 g PLA | 33.76 cm3 = 41.9 g PLA |
+| CR-10 Pro slice (scale 1.41) | 45.08 cm3 = 55.9 g PLA | 58.38 cm3 = 72.4 g PLA |
+| lattice windows, bench | 36 | 40 (item 3 opens cells the 12 mm band used to close; item 2's keep-out closes others) |
+| solid skin beside a duct seam | 12.00 mm each side (`CREST_BAND`) | 6.0-7.0 mm (`crest_half`), 0 above the bulb |
+| seam junctions the band bites | half solid, half slit | filled whole |
+| servo mount | 42.4 x 28.2 mm rounded rectangle + a separate 9.0 x 2.5 beam, 1190 mm2 | one waisted outline, 2370 mm2, least radius 6.00 mm, bracket footprint 95.4 % covered, bonded area 977 mm2 |
+| worst SF of the mount | beam 3.13, pad plate 3.25 | beam 3.13, pad plate 3.25, bond 314, peel 916 (`brace_sizing.py --check` PASS) |
+| outer-surface flushness over the mount | +0.000 mm proud of the hull ellipse (11,562 points) | +0.000 mm proud |
+| duct bore in the print STL | facets 1.25 mm on a side, 0.0154 mm inside the true R 12 tube | facets ~0.7 mm, ~0.005 mm inside |
+| mesh | 0.03 mm / 0.1 rad, 115,658 facets, 9.7 MB | 0.015 mm / 0.05 rad, ~205,000 facets, 17.5 MB (cap 90 MB) |
+| wall minimum, bench / CR-10 Pro | 0.42 mm / 0.44 mm | 0.005 mm at 2 facets by the mount's taper - NOT YET PASSING, see section 10 f156 |
+
+## Summary: f158 before / after
+
+| | before (f156, parked) | after (f158) |
+|---|---|---|
+| bench 8T slice | 33.76 cm3 = 41.9 g PLA | 30.97 cm3 = 38.4 g PLA |
+| CR-10 Pro slice (scale 1.41) | 58.38 cm3 = 72.4 g PLA | 48.58 cm3 = 60.2 g PLA — 12.2 g off, the 60.0 g gate is 0.2 g away |
+| wall minimum, bench / CR-10 Pro | 0.007 mm (8 facets) / 0.005 mm — FAILS | 0.341 mm — bench **PASS** / 0.013 mm at 1 facet, 0 mm2 — CR-10 Pro, the blend's tangent join, still FAIL |
+| checker verdict, bench / CR-10 Pro | FAIL / FAIL | **PASS** (`Analysis/build/f158/gate.txt`) / FAIL by one 0 mm2 facet and 0.2 g |
+| self-intersecting mesh at 1.41 | no | no (the standoffs `PAD_RING_CLEAR` 2.5 / `BRACE_EDGE_CLEAR` 2.5 removed it: `build/f158/cr10-r6.log`) |
+| lattice windows cut, bench | 40 | 40 — but the cells the mount crosses are now CLIPPED, not filled, and the mount carries one depth instead of two |
+| servo mount | one waisted outline, 2370 mm2, two depths (pad 1.5 / beam 2.5), bulb flare + rounded cap | ring + one blend + `BRACE_W` strip, 2129 mm2, ONE depth 2.5, no flare / bulb / cap |
+| mass by region, bench (equator / by-duct / rest) | 4.72 / 11.20 / 16.87 cm3 | 5.18 / 10.22 / 14.49 cm3 |
+| seam junctions the band bites | filled whole | clip machinery in (`clip_window`, a `RIB` further out of the band), shipped closed: `SEAM_JUNCTION_OPEN` False |
+| worst SF of the mount | beam 3.13, pad plate 3.25, bond 314, peel 916 | beam 3.13, pad plate 9.02, bond 314, peel 916 (`brace_sizing.py --check` PASS) |
+| outer-surface flushness over the mount | +0.000 mm | +0.000 mm (unchanged) |
+
+Two faults f158 leaves open, measured not guessed:
+
+- **one wall reading, 0.013 mm at one facet** (r 290, z 4, az -6), where the ring's cosine blend
+  meets the strip's side face. The join is tangent (C1) by construction, so a ray through a facet
+  there hits the same continuous surface 0.013 mm away — the checker's grazing filter skipped 9
+  such hits and kept this one. It is 0 mm2 of material, not a wall: the fix is either a graze rule
+  that ignores a hit on the *same* face, or an outline whose blend does not touch the strip's
+  side line. Growing the lattice clip instead (+0.1, then +0.03) is the wrong fix: it put the
+  self-intersections back at every mesh deflection (`build/f158/cr10-r7.log`, `cr10-r8.log`).
+- **0.2 g over the 60 g gate**: 48.58 cm3 = 60.2 g at 1.41 (the gate wants 48.39 cm3). The slice
+  went 72.4 -> 60.2 g, so rhY's "shave it down 10 grams" is met and then some, but the gate is
+  absolute. The next step measured here is not to shave the mount (it is at SF 3.13 with a 9.0 mm
+  strip) but one more clipped cell, or `PAD_RING_CLEAR` back toward 2.0 mm.
