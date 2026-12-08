@@ -84,20 +84,28 @@ def self_hit(world, apath, px, py, zlo, zhi):
 
 
 def grid_coverage(world, a, n):
-    """(hits, cells): centre column + n x n vertical capsule sweeps over the actor's bbox."""
+    """(hits, cells): centre column + n x n vertical capsule sweeps over the actor's bbox.
+
+    Each cell is swept from both ends. An object that rests on a floor is invisible to a sweep that
+    starts below it, because the floor blocks every cell - measured for Gym_-_Pool_Steps in
+    out/validate21.json: 0 hits sweeping up, 918 sweeping down over the same 32x32 grid. Counting a
+    cell as covered when either direction hits is a superset of the old one-direction test, so it
+    cannot hide an actor that genuinely has no collision surface.
+    """
     o, e = a.get_actor_bounds(False)
     apath = a.get_path_name()
     zlo, zhi = o.z - e.z - 15.0, o.z + e.z + 15.0
     hits = 0
     cells = 1
-    if self_hit(world, apath, o.x, o.y, zlo, zhi):
+    if self_hit(world, apath, o.x, o.y, zlo, zhi) or self_hit(world, apath, o.x, o.y, zhi, zlo):
         hits += 1
     for iy in range(n):
         y = o.y - e.y + (2 * e.y) * (iy + 0.5) / n
         for ix in range(n):
             x = o.x - e.x + (2 * e.x) * (ix + 0.5) / n
             cells += 1
-            if self_hit(world, apath, x, y, zlo, zhi):
+            if (self_hit(world, apath, x, y, zlo, zhi)
+                    or self_hit(world, apath, x, y, zhi, zlo)):
                 hits += 1
     return hits, cells
 
@@ -377,8 +385,9 @@ def write_outputs(n_actors, n_sm, n_ps, kill_z, hull_lo, hull_src, zero_slot_act
                      avg, wc['swept'] * 1025))
     lines.append('Collision method: is_collision_enabled() for every walkable/blocking actor, plus '
                  'capsule-sweep coverage (r=5, half-height=5, complex) on structural floors/decks and '
-                 'stairy actors (32x32 grid + centre column). Keyword role matching also catches '
-                 'furniture/decor, and thin or ring geometry gives coarse-grid false negatives '
+                 'stairy actors (32x32 grid + centre column, swept from both ends). Keyword role '
+                 'matching also catches furniture/decor, and thin or ring geometry gives '
+                 'coarse-grid false negatives '
                  '(measured in out/validate3..6.json: Sun_Deck_Path is a thin ribbon the 8x8 grid '
                  'missed), so 32x32 is used and other walkable-labelled actors are not swept; '
                  'per-actor blocking collision is verified by the walk-test route sweeps '

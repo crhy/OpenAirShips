@@ -64,10 +64,19 @@ def resample(pts, step=STEP_M):
 
 
 def floor_support(world, p):
-    """Upward surface within ~1.2 m below the foot? Returns actor label or None."""
+    """Upward surface within ~1.2 m below the foot? Returns actor label or None.
+
+    The capsule is 94 + 32 = 126 cm tall below its centre, so the start must sit 126 cm above the
+    foot for its lowest point to land exactly on the foot plane. Starting lower (the old +60) puts
+    the start volume 66 cm *below* the foot, so on any collidable tread the capsule begins embedded
+    in it: the sweep then returns only that tread's vertical side face (normal_z 0.0), which the
+    nz > 0.6 test rejects, and the tread top is never reached. out/validate22.json measured this on
+    the oas-f001 stairs: 126/127/126 of 260 helix samples read as no-floor from +60 and 0 from +126,
+    every recovery landing on the new tread pads with normal_z 1.0.
+    """
     v = ue(p)
     hits = unreal.SystemLibrary.capsule_trace_multi(
-        world, unreal.Vector(v.x, v.y, v.z + 60), unreal.Vector(v.x, v.y, v.z - 120),
+        world, unreal.Vector(v.x, v.y, v.z + 126), unreal.Vector(v.x, v.y, v.z - 120),
         32.0, 94.0, TT, True, [], unreal.DrawDebugTrace.NONE, True)
     for h in (hits or []):
         t = h.to_tuple()

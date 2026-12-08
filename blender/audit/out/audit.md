@@ -1,6 +1,6 @@
 # UE-readiness audit
 
-Mesh objects audited: 1211  |  total findings: 3518
+Mesh objects audited: 1212  |  total findings: 3518
 
 | check | critical | major | minor | total |
 |-------|----------|-------|-------|-------|
