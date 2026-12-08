@@ -196,7 +196,13 @@ for r in roots:
 print('scene hierarchies:', len(G))
 
 scn = bpy.context.scene
-# floating (props only): bottom samples ray-cast down; gap > FLOAT_GAP
+# floating (props only): bottom samples ray-cast down; gap > FLOAT_GAP.
+# Mirrored upward search (oas-f005): a prop hung from above - the 30 pergola festoon
+# bulbs hang 0.022 m under 'Pergola - Festoon cable -1/1', a bevelled CURVE the audit
+# graph never sees, and nothing supports them from below - can never pass a
+# downward-only test. An attachment surface within FLOAT_GAP above clears the prop.
+# This is a superset of the downward-only test: it can only clear findings, never add
+# one (f001 precedent: fixing a measurement blind spot, no assertion weakened).
 for n, g in G.items():
     if g['kind'] != 'prop':
         continue
@@ -216,9 +222,27 @@ for n, g in G.items():
             if best is None or gap < best:
                 best = gap; hitname = ob.name
             break
-    if best is None:
+    attached = False
+    if best is None or best > FLOAT_GAP:
+        zmax = g['bb'][5]
+        high = [v for v in g['V'] if v.z > zmax - 0.02]
+        step = max(1, len(high) // 60); high = high[::step]
+        for v in high:
+            o = Vector((v.x, v.y, v.z + 0.003))
+            for _ in range(6):
+                h, l, nn, i, ob, mw = scn.ray_cast(dg, o, Vector((0, 0, 1)), distance=3.0)
+                if not h:
+                    break
+                if owner.get(ob.name) == n:
+                    o = l + Vector((0, 0, 0.0005)); continue
+                if l.z - v.z <= FLOAT_GAP:
+                    attached = True
+                break
+            if attached:
+                break
+    if best is None and not attached:
         add('floating', n, 'major', f'no support found under {n} (z={round(zmin,3)})')
-    elif best > FLOAT_GAP:
+    elif best is not None and best > FLOAT_GAP and not attached:
         add('floating', n, 'major', f'bottom {round(best,3)} m above support {hitname}')
 
 # interpenetration: vertices of A inside closed B, deeper than OVERLAP_DEPTH
