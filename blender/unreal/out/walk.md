@@ -4,9 +4,9 @@ Mode: collision-only capsule sweep in the commandlet. In-game Python driving is 
 
 | route | result | samples | nofloor | block | max z-drop | stair |
 |-------|--------|---------|---------|-------|------------|-------|
-| helix1_up | reached | 260 | 0 | 12 | 0.00 m | yes |
-| helix2_up | nofloor | 260 | 1 | 15 | 0.00 m | yes |
-| helix1_down | reached | 260 | 0 | 11 | 0.16 m | yes |
+| helix1_up | nofloor | 260 | 1 | 30 | 0.00 m | yes |
+| helix2_up | reached | 260 | 0 | 33 | 0.00 m | yes |
+| helix1_down | nofloor | 260 | 1 | 25 | 0.16 m | yes |
 | main_ring | reached | 217 | 0 | 0 | 0.00 m | no |
 | lower_ring | reached | 169 | 0 | 0 | 0.00 m | no |
 | main_bays | reached | 526 | 0 | 35 | 0.00 m | no |
@@ -15,16 +15,17 @@ Mode: collision-only capsule sweep in the commandlet. In-game Python driving is 
 | egress | reached | 32 | 0 | 4 | 0.00 m | no |
 
 ## Per-route detail
-- **helix1_up** - reached
+- **helix1_up** - nofloor
   - lower deck -> sun deck along exported walk line 1
-  - blocked by {'Main_Ceiling_-_Chalk_Plaster': 9, 'Central_Staircase_-_Curved_Segment_B': 3}
-- **helix2_up** - nofloor
+  - no floor at 1/260 samples, e.g. [[-4.02, 8.0, -12.24]]
+  - blocked by {'Airship_-_Complete_Exterior': 11, 'Meandering_meadow_knolls_-_tile_path_reveal': 10, 'Main_Ceiling_-_Chalk_Plaster': 9}
+- **helix2_up** - reached
   - lower deck -> sun deck along exported walk line 2
-  - no floor at 1/260 samples, e.g. [[-5.17, 7.23, 18.03]]
-  - blocked by {'Main_Ceiling_-_Chalk_Plaster': 10, 'Central_Staircase_02_-_Curved_Segment_B': 3, 'Meandering_meadow_knolls_-_tile_path_reveal': 2}
-- **helix1_down** - reached
+  - blocked by {'Airship_-_Complete_Exterior': 12, 'Meandering_meadow_knolls_-_tile_path_reveal': 11, 'Main_Ceiling_-_Chalk_Plaster': 10}
+- **helix1_down** - nofloor
   - sun deck -> lower deck (down the spiral stair)
-  - blocked by {'Main_Ceiling_-_Chalk_Plaster': 8, 'Central_Staircase_-_Curved_Segment_B': 3}
+  - no floor at 1/260 samples, e.g. [[-4.02, 8.0, -12.24]]
+  - blocked by {'Meandering_meadow_knolls_-_tile_path_reveal': 10, 'Main_Ceiling_-_Chalk_Plaster': 8, 'Airship_-_Complete_Exterior': 7}
 - **main_ring** - reached
   - main-floor circulation ring around the atrium (solid r=14-20 m, validate9)
 - **lower_ring** - reached
@@ -42,5 +43,5 @@ Mode: collision-only capsule sweep in the commandlet. In-game Python driving is 
   - Arrival bay -> ring -> spawn/PlayerStart (egress)
   - blocked by {'Salon_-_Flowers___anthurium_botany_01_c': 1, 'Salon_-_Flowers_Vase___brass_vase_01': 1, 'Salon_-_Flowers___anthurium_botany_01_a': 1, 'Salon_-_Sofa___Sofa_01': 1}
 
-7/9 routes reached. Not all routes reached - see nofloor/blocked rows above.
+6/9 routes reached. Not all routes reached - see nofloor/blocked rows above.
 Run time: 0.2 s.

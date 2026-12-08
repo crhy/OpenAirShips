@@ -1,16 +1,15 @@
 # UE-readiness audit
 
-Mesh objects audited: 1212  |  total findings: 2640
+Mesh objects audited: 1212  |  total findings: 2589
 
 | check | critical | major | minor | total |
 |-------|----------|-------|-------|-------|
-| loose | 0 | 0 | 24 | 24 |
+| interpenetration | 8 | 0 | 0 | 8 |
 | material_fbx | 0 | 1592 | 0 | 1592 |
-| ngon | 0 | 0 | 200 | 200 |
-| nonmanifold | 0 | 519 | 0 | 519 |
+| ngon | 0 | 0 | 641 | 641 |
 | outside_export | 0 | 0 | 214 | 214 |
-| tricount | 0 | 0 | 1 | 1 |
+| tricount | 0 | 0 | 2 | 2 |
 | unapplied_transform | 0 | 0 | 67 | 67 |
-| zeroarea | 0 | 0 | 23 | 23 |
+| zeroarea | 0 | 0 | 65 | 65 |
 
 Severity: critical = breaks walking/collision, major = visibly wrong, minor = polish.
