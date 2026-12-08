@@ -3,6 +3,10 @@
 Usage:
     python3 blender/audit/check_fixed.py --gone <id1>,<id2>,... [--no-new-severity major]
 
+The --gone list is comma-separated; an id that itself contains a comma (object names
+may, e.g. "Wedding arbor - Trained grape vines, lobed leaves and hanging fruit") must be
+double-quoted inside the list, so it is not split in two.
+
 Reads the fresh audit runs:
     blender/audit/out/audit.json        (Blender-side findings)
     blender/unreal/out/ue_audit.json    (Unreal-side findings)
@@ -14,6 +18,7 @@ with severity >= the --no-new-severity level appeared vs the previous snapshot.
 Exits 0 otherwise. A missing prev/ snapshot skips the new-severity comparison
 (with a warning); --gone is always checked.
 """
+import csv
 import json
 import os
 import sys
@@ -44,7 +49,9 @@ def main(argv):
     while i < len(argv):
         a = argv[i]
         if a == '--gone' and i + 1 < len(argv):
-            gone = [x.strip() for x in argv[i + 1].split(',') if x.strip()]
+            # CSV-aware split: an id containing a comma must be double-quoted inside the
+            # list (e.g. --gone 'a,"b,c",d'); unquoted lists parse exactly as before.
+            gone = [x.strip() for x in next(csv.reader([argv[i + 1]])) if x.strip()]
             i += 2
         elif a == '--no-new-severity' and i + 1 < len(argv):
             level = argv[i + 1]
