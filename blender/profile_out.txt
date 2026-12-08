@@ -1,0 +1,19 @@
+main  (coverage per r-band: angles/72)
+   r= 30.0  72/72
+lower  (coverage per r-band: angles/72)
+   r= 14.5   8/72
+   r= 15.0   8/72
+   r= 15.5   9/72
+   r= 16.0  10/72
+   r= 16.5  17/72
+   r= 17.0  16/72
+   r= 17.5   8/72
+   r= 18.0   2/72
+   r= 18.5   2/72
+   r= 19.0   2/72
+   r= 23.0   8/72
+   r= 26.0  72/72
+PROFILE DONE
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit

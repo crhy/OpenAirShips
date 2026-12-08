@@ -1,0 +1,65 @@
+00:01.290  blend            | Read blend: "/media/rhy/data/OpenAirShipsBlender/AirShip - Structural Complete.blend"
+MAIN SLAB verts dumped: 2896
+LOWER SLAB object names: [('Airship - Complete Exterior', 2723), ('Lower Deck - Laundry and Utility Floor', 371), ('Lower Deck - Kitchen Floor', 362), ('Lower Deck - Bathroom Aft Floor', 357), ('Lower Deck - Bathroom Forward Floor', 356), ('Lower Deck - Bedroom Two Floor', 231), ('Lower Deck - Bedroom One Floor', 224), ('Lower Deck - Library Floor', 198), ('Lower Deck - Lounge Floor', 179), ('Lower Deck - Library and Media Carpet', 143), ('Lower Deck - Bedroom One Carpet', 133), ('Lower Deck - Bedroom Two Carpet', 133), ('Lower Deck - Lounge Joinery', 80), ('Lower Deck - Lounge Carpet', 61), ('Lower Bar - Persian Runner', 55), ('Lower Deck - Circular Interior Wall', 51), ('Lower Deck - Bathroom Forward Fittings', 28), ('Lower Deck - Bathroom Aft Fittings', 27), ('Bedroom One - Bedroom Build', 22), ('Lower Kitchen - Counter Run', 22), ('Bedroom Two - Bedroom Build', 18), ('Lower Deck - Library Giant Television', 6), ('Lower Deck - Library Bookcase East', 5), ('Central Staircase - Curved Segment B', 2), ('Central Staircase 02 - Curved Segment B', 2), ('Library - Plant East | pachira_aquatica_01_bark_a', 1), ('Laundry - Stools and Baskets', 1)]
+LOWER SLAB verts dumped: 1132 Bedroom One - Bedroom Build
+LOWER SLAB verts dumped: 1132 Bedroom Two - Bedroom Build
+LOWER SLAB verts dumped: 2340 Central Staircase - Curved Segment B
+LOWER SLAB verts dumped: 2340 Central Staircase 02 - Curved Segment B
+LOWER SLAB verts dumped: 768 Laundry - Stools and Baskets
+LOWER SLAB verts dumped: 6772 Library - Plant East | pachira_aquatica_01_bark_a
+LOWER SLAB verts dumped: 880 Lower Bar - Persian Runner
+LOWER SLAB verts dumped: 2680 Lower Deck - Bathroom Aft Fittings
+LOWER SLAB verts dumped: 652 Lower Deck - Bathroom Aft Floor
+LOWER SLAB verts dumped: 2680 Lower Deck - Bathroom Forward Fittings
+LOWER SLAB verts dumped: 652 Lower Deck - Bathroom Forward Floor
+LOWER SLAB verts dumped: 4 Lower Deck - Bedroom One Carpet
+LOWER SLAB verts dumped: 652 Lower Deck - Bedroom One Floor
+LOWER SLAB verts dumped: 4 Lower Deck - Bedroom Two Carpet
+LOWER SLAB verts dumped: 652 Lower Deck - Bedroom Two Floor
+LOWER SLAB verts dumped: 4256 Lower Deck - Circular Interior Wall
+LOWER SLAB verts dumped: 652 Lower Deck - Kitchen Floor
+LOWER SLAB verts dumped: 652 Lower Deck - Laundry and Utility Floor
+LOWER SLAB verts dumped: 5680 Lower Deck - Library Bookcase East
+LOWER SLAB verts dumped: 468 Lower Deck - Library Floor
+LOWER SLAB verts dumped: 584 Lower Deck - Library Giant Television
+LOWER SLAB verts dumped: 4 Lower Deck - Library and Media Carpet
+LOWER SLAB verts dumped: 4 Lower Deck - Lounge Carpet
+LOWER SLAB verts dumped: 652 Lower Deck - Lounge Floor
+LOWER SLAB verts dumped: 576 Lower Deck - Lounge Joinery
+LOWER SLAB verts dumped: 800 Lower Kitchen - Counter Run
+DUCT Airship - Propulsion Duct 01 size [14.749, 16.714, 5.0] r=41.16 ang=90.0
+DUCT Airship - Propulsion Duct 02 size [22.247, 22.247, 5.0] r=41.16 ang=135.0
+DUCT Airship - Propulsion Duct 03 size [16.714, 14.749, 5.0] r=41.16 ang=180.0
+DUCT Airship - Propulsion Duct 04 size [22.247, 22.247, 5.0] r=41.16 ang=225.0
+DUCT Airship - Propulsion Duct 05 size [14.749, 16.714, 5.0] r=41.16 ang=270.0
+DUCT Airship - Propulsion Duct 06 size [22.247, 22.247, 5.0] r=41.16 ang=315.0
+DUCT Airship - Propulsion Duct 07 size [16.714, 14.749, 5.0] r=41.16 ang=360.0
+DUCT Airship - Propulsion Duct 08 size [22.247, 22.247, 5.0] r=41.16 ang=45.0
+HULL MAIN scan cells: 360
+HULL LOW scan cells: 360
+CEILING scan cells: 5400
+INVENTORY main level: 5 lower level: 15
+DECK SCAN DONE
+  M ['Bar - Brass Foot Rail', 21.75, 27.65, -12.209, -11.949, 267.3]
+  M ['Bar - Persian Runner', 21.38, 27.86, -12.209, -12.181, 264.8]
+  M ['Bar Lounge', 19.03, 31.15, -12.192, -12.178, 246.6]
+  M ['Library - Clock | vintage_grandfather_clock_01_HourHand', 13.93, 13.94, -12.324, -12.307, 287.8]
+  M ['Main Floor - Marble Deck', 42.21, 42.21, -12.229, -12.209, 303.9]
+  L ['Bathroom Aft - Calathea | calathea_orbifolia_01_d', 23.1, 23.27, -15.333, -15.203, 188.8]
+  L ['Bathroom Aft - Calathea | calathea_orbifolia_01_e', 23.03, 23.28, -15.334, -15.183, 188.7]
+  L ['Bathroom Aft - Plant | potted_plant_02_dirt', 23.33, 23.74, -15.42, -15.376, 216.2]
+  L ['Bathroom Forward - Calathea | calathea_orbifolia_01_d', 23.1, 23.27, -15.333, -15.203, 8.8]
+  L ['Bathroom Forward - Calathea | calathea_orbifolia_01_e', 23.03, 23.28, -15.334, -15.183, 8.7]
+  L ['Bathroom Forward - Plant | potted_plant_02_dirt', 23.33, 23.74, -15.42, -15.376, 36.2]
+  L ['Library - Calathea | calathea_orbifolia_01_d', 16.5, 16.67, -15.333, -15.203, 283.3]
+  L ['Library - Calathea | calathea_orbifolia_01_e', 16.43, 16.68, -15.334, -15.183, 283.2]
+  L ['Lounge - Console | gaming_console', 13.7, 13.99, -15.231, -15.131, 118.1]
+  L ['Lounge - Console | gaming_console_lid', 13.84, 13.84, -15.26, -15.231, 118.1]
+  L ['Lounge - Flowers | anthurium_botany_05_e', 23.13, 23.42, -15.296, -15.137, 99.4]
+  L ['Lounge - Flowers | anthurium_botany_06_f', 23.1, 23.38, -15.296, -15.157, 99.6]
+  L ['Lower Bar - Brass Foot Rail', 14.04, 25.49, -15.373, -15.113, 132.4]
+  L ['Lower Bar - Persian Runner', 13.85, 26.68, -15.373, -15.345, 128.5]
+  L ['Lower Deck - Library Floor', 10.78, 30.27, -15.393, -15.263, 295.9]
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit

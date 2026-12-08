@@ -1,0 +1,728 @@
+0|9
+   z=  -9.170  Main Ceiling - Chalk Plaster
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -10.143  Central Staircase 02 - Curved Segment A
+   z= -10.207  Central Staircase 02 - Curved Segment A
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+45|9
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+90|9
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -13.865  Central Staircase - Curved Segment B
+   z= -13.929  Central Staircase - Curved Segment B
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+135|9
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+180|9
+   z=  -9.170  Main Ceiling - Chalk Plaster
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -10.143  Central Staircase - Curved Segment A
+   z= -10.207  Central Staircase - Curved Segment A
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+225|9
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+270|9
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -13.865  Central Staircase 02 - Curved Segment B
+   z= -13.929  Central Staircase 02 - Curved Segment B
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+315|9
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+0|11
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+45|11
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+90|11
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+135|11
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+180|11
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+225|11
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+270|11
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+315|11
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+0|13
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+45|13
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+90|13
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+135|13
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+180|13
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+225|13
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+270|13
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+315|13
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Airship - Complete Exterior
+   z= -15.393  Airship - Complete Exterior
+   z= -15.499  Airship - Complete Exterior
+0|15
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 01
+   z= -14.977  Airship - Complete Exterior
+   z= -15.091  Airship - Complete Exterior
+45|15
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 02
+   z= -14.977  Airship - Complete Exterior
+   z= -15.091  Airship - Complete Exterior
+90|15
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 03
+   z= -14.977  Airship - Complete Exterior
+   z= -15.091  Airship - Complete Exterior
+135|15
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 04
+   z= -14.977  Airship - Complete Exterior
+   z= -15.091  Airship - Complete Exterior
+180|15
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 05
+   z= -14.977  Airship - Complete Exterior
+   z= -15.091  Airship - Complete Exterior
+225|15
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 06
+   z= -14.977  Airship - Complete Exterior
+   z= -15.091  Airship - Complete Exterior
+270|15
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 07
+   z= -14.977  Airship - Complete Exterior
+   z= -15.091  Airship - Complete Exterior
+315|15
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 08
+   z= -14.977  Airship - Complete Exterior
+   z= -15.091  Airship - Complete Exterior
+0|17
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 01
+   z= -14.282  Airship - Complete Exterior
+   z= -14.399  Airship - Complete Exterior
+45|17
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 02
+   z= -14.282  Airship - Complete Exterior
+   z= -14.399  Airship - Complete Exterior
+90|17
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 03
+   z= -14.282  Airship - Complete Exterior
+   z= -14.399  Airship - Complete Exterior
+135|17
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 04
+   z= -14.282  Airship - Complete Exterior
+   z= -14.399  Airship - Complete Exterior
+180|17
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 05
+   z= -14.282  Airship - Complete Exterior
+   z= -14.399  Airship - Complete Exterior
+225|17
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 06
+   z= -14.282  Airship - Complete Exterior
+   z= -14.399  Airship - Complete Exterior
+270|17
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 07
+   z= -14.282  Airship - Complete Exterior
+   z= -14.399  Airship - Complete Exterior
+315|17
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 08
+   z= -14.282  Airship - Complete Exterior
+   z= -14.399  Airship - Complete Exterior
+0|19
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 01
+   z= -13.456  Airship - Complete Exterior
+   z= -13.573  Airship - Complete Exterior
+45|19
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 02
+   z= -13.456  Airship - Complete Exterior
+   z= -13.573  Airship - Complete Exterior
+90|19
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 03
+   z= -13.456  Airship - Complete Exterior
+   z= -13.573  Airship - Complete Exterior
+135|19
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 04
+   z= -13.456  Airship - Complete Exterior
+   z= -13.573  Airship - Complete Exterior
+180|19
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 05
+   z= -13.456  Airship - Complete Exterior
+   z= -13.573  Airship - Complete Exterior
+225|19
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 06
+   z= -13.456  Airship - Complete Exterior
+   z= -13.573  Airship - Complete Exterior
+270|19
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 07
+   z= -13.456  Airship - Complete Exterior
+   z= -13.573  Airship - Complete Exterior
+315|19
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 08
+   z= -13.456  Airship - Complete Exterior
+   z= -13.573  Airship - Complete Exterior
+0|21
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 01
+   z= -12.491  Airship - Complete Exterior
+   z= -12.612  Airship - Complete Exterior
+45|21
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 02
+   z= -12.491  Airship - Complete Exterior
+   z= -12.612  Airship - Complete Exterior
+90|21
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 03
+   z= -12.491  Airship - Complete Exterior
+   z= -12.612  Airship - Complete Exterior
+135|21
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 04
+   z= -12.491  Airship - Complete Exterior
+   z= -12.612  Airship - Complete Exterior
+180|21
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 05
+   z= -12.491  Airship - Complete Exterior
+   z= -12.612  Airship - Complete Exterior
+225|21
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 06
+   z= -12.491  Airship - Complete Exterior
+   z= -12.612  Airship - Complete Exterior
+270|21
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 07
+   z= -12.491  Airship - Complete Exterior
+   z= -12.612  Airship - Complete Exterior
+315|21
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Airship - Complete Exterior
+   z= -12.334  Lower Deck - Pipe Partition 08
+   z= -12.491  Airship - Complete Exterior
+   z= -12.612  Airship - Complete Exterior
+0|23
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -11.337  Airship - Complete Exterior
+   z= -11.457  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -17.076  Airship - Complete Exterior
+   z= -17.156  Airship - Complete Exterior
+45|23
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -11.337  Airship - Complete Exterior
+   z= -11.457  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -17.076  Airship - Complete Exterior
+   z= -17.156  Airship - Complete Exterior
+90|23
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -11.337  Airship - Complete Exterior
+   z= -11.457  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -17.076  Airship - Complete Exterior
+   z= -17.156  Airship - Complete Exterior
+135|23
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -11.337  Airship - Complete Exterior
+   z= -11.457  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -17.076  Airship - Complete Exterior
+   z= -17.156  Airship - Complete Exterior
+180|23
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -11.337  Airship - Complete Exterior
+   z= -11.457  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -17.076  Airship - Complete Exterior
+   z= -17.161  Airship - Complete Exterior
+225|23
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -11.337  Airship - Complete Exterior
+   z= -11.457  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -17.076  Airship - Complete Exterior
+   z= -17.156  Airship - Complete Exterior
+270|23
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -11.337  Airship - Complete Exterior
+   z= -11.457  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -17.076  Airship - Complete Exterior
+   z= -17.156  Airship - Complete Exterior
+315|23
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -11.337  Airship - Complete Exterior
+   z= -11.457  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -17.076  Airship - Complete Exterior
+   z= -17.156  Airship - Complete Exterior
+0|25
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z=  -9.950  Airship - Complete Exterior
+   z= -10.074  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -15.902  Airship - Complete Exterior
+   z= -15.977  Airship - Complete Exterior
+45|25
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z=  -9.950  Airship - Complete Exterior
+   z= -10.074  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -15.902  Airship - Complete Exterior
+   z= -15.977  Airship - Complete Exterior
+90|25
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z=  -9.950  Airship - Complete Exterior
+   z= -10.074  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -15.902  Airship - Complete Exterior
+   z= -15.977  Airship - Complete Exterior
+135|25
+   z=  -9.065  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z=  -9.950  Airship - Complete Exterior
+   z= -10.074  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -15.902  Airship - Complete Exterior
+   z= -15.977  Airship - Complete Exterior
+180|25
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z=  -9.950  Airship - Complete Exterior
+   z= -10.074  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -15.902  Airship - Complete Exterior
+   z= -15.978  Airship - Complete Exterior
+225|25
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z=  -9.950  Airship - Complete Exterior
+   z= -10.074  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -15.902  Airship - Complete Exterior
+   z= -15.977  Airship - Complete Exterior
+270|25
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z=  -9.909  Bar - Wrapped Shelving
+   z=  -9.946  Bar - Wrapped Shelving
+   z= -10.074  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -15.902  Airship - Complete Exterior
+   z= -15.977  Airship - Complete Exterior
+315|25
+   z=  -9.064  Airship - Complete Exterior
+   z=  -9.170  Airship - Complete Exterior
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z=  -9.950  Airship - Complete Exterior
+   z= -10.074  Airship - Complete Exterior
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -15.902  Airship - Complete Exterior
+   z= -15.977  Airship - Complete Exterior
+0|27
+   z=  -9.170  Main Ceiling - Chalk Plaster
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -14.507  Airship - Complete Exterior
+   z= -14.577  Airship - Complete Exterior
+45|27
+   z=  -9.170  Main Ceiling - Chalk Plaster
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -14.507  Airship - Complete Exterior
+   z= -14.577  Airship - Complete Exterior
+90|27
+   z=  -9.170  Main Ceiling - Chalk Plaster
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -14.507  Airship - Complete Exterior
+   z= -14.577  Airship - Complete Exterior
+135|27
+   z=  -9.170  Main Ceiling - Chalk Plaster
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -14.507  Airship - Complete Exterior
+   z= -14.577  Airship - Complete Exterior
+180|27
+   z=  -9.170  Main Ceiling - Chalk Plaster
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -14.507  Airship - Complete Exterior
+   z= -14.582  Airship - Complete Exterior
+225|27
+   z=  -9.170  Main Ceiling - Chalk Plaster
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -14.507  Airship - Complete Exterior
+   z= -14.577  Airship - Complete Exterior
+270|27
+   z=  -9.170  Main Ceiling - Chalk Plaster
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -14.507  Airship - Complete Exterior
+   z= -14.577  Airship - Complete Exterior
+315|27
+   z=  -9.170  Main Ceiling - Chalk Plaster
+   z=  -9.200  Main Ceiling - Chalk Plaster
+   z= -12.209  Main Floor - Marble Deck
+   z= -12.229  Main Floor - Marble Deck
+   z= -14.507  Airship - Complete Exterior
+   z= -14.577  Airship - Complete Exterior
+STACK DONE
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit

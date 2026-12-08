@@ -7,3 +7,12 @@ node_modules/
 __pycache__/
 CurrentModel/Analysis/build/
 .build/
+
+# Blender work (oas-b00): never commit .blend / .fbx; renders and audit output are generated
+*.blend
+*.blend1
+*.fbx
+renders/
+blender/audit/out/*
+!blender/audit/out/audit.md
+blender/audit/*.log

@@ -1,0 +1,23 @@
+00:01.401  blend            | Read blend: "/media/rhy/data/OpenAirShipsBlender/AirShip - Structural Complete.blend"
+Traceback (most recent call last):
+  File "/media/rhy/data/OpenAirShipsBlender/slab_inspect.py", line 97, in <module>
+    line = '  '.join('[%.1f-%.1f]' % t for t in rng)
+  File "/media/rhy/data/OpenAirShipsBlender/slab_inspect.py", line 97, in <genexpr>
+    line = '  '.join('[%.1f-%.1f]' % t for t in rng)
+                     ~~~~~~~~~~~~~~^~~
+TypeError: must be real number, not list
+SLAB {"bbox": {"x": [-28.92627716064453, 30.773723602294922], "y": [-28.924680709838867, 30.775320053100586], "z": [-12.229000091552734, -12.208999633789062]}, "vert_z": [-12.229000091552734, -12.208999633789062], "nverts": 2896, "nfaces": 2888}
+SLAB plan r: 8.09 .. 29.85
+DUCT Airship - Propulsion Duct 01 r=41.16 ang=90.0
+DUCT Airship - Propulsion Duct 02 r=41.16 ang=135.0
+DUCT Airship - Propulsion Duct 03 r=41.16 ang=180.0
+DUCT Airship - Propulsion Duct 04 r=41.16 ang=225.0
+DUCT Airship - Propulsion Duct 05 r=41.16 ang=270.0
+DUCT Airship - Propulsion Duct 06 r=41.16 ang=315.0
+DUCT Airship - Propulsion Duct 07 r=41.16 ang=360.0
+DUCT Airship - Propulsion Duct 08 r=41.16 ang=45.0
+
+Per-angle SLAB spans (r):
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit

@@ -1,0 +1,90 @@
+Scene Collection (1 objs) -> Hull Review Cam
+  Airship (0 objs)
+    01 - Exterior Assembly (49 objs) -> Airship - Complete Exterior, Airship - Propulsion Duct 01, Airship - Propulsion Duct 02, Airship - Propulsion Duct 03, Airship - Propulsion Duct 04, Airship - Propulsion Duct 05, Airship - Propulsion Duct 06, Airship - Propulsion Duct 07 ...
+    02 - Interior Architecture (15 objs) -> Central Staircase - Main Spiral, Central Staircase - Curved Segment A, Central Staircase - Curved Segment B, Lower Deck - Circular Interior Wall, Lower Deck - Pipe Partition 01, Lower Deck - Pipe Partition 02, Lower Deck - Pipe Partition 03, Lower Deck - Pipe Partition 04 ...
+    04 - Scale Reference (3 objs) -> Scale Reference - Aya (Seated, Sun Deck), Sun Deck - White Plastic Patio Chair, Patio - Second White Plastic Chair
+    05 - Lighting (2 objs) -> Light - Sun, Light - Sun Deck Point
+    03 - Aerodynamic Glazing (16 objs) -> Upper Deck Glass Window 01, Upper Deck Glass Window 02, Upper Deck Glass Window 03, Upper Deck Glass Window 04, Upper Deck Glass Window 05, Upper Deck Glass Window 06, Upper Deck Glass Window 07, Upper Deck Glass Window 08 ...
+  06 - Patio Table and Iced Drink (24 objs) -> Patio Table - Round Molded Top, Patio Table - Underside Apron, Patio Table - Splayed Leg 01, Patio Table - Splayed Leg 02, Patio Table - Splayed Leg 03, Patio Table - Splayed Leg 04, Drink - Cork Coaster, Drink - Hollow Glass Tumbler ...
+  08 - Sophia - Renderpeople (6 objs) -> rp_sophia_animated_003_idling, Armature, rp_sophia_animated_003_idling_geoGRP, rp_sophia_animated_003_idling_CTRL, rp_sophia_animated_003_idling_geo, Sophia - Standing friend - Renderpeople
+  07 - Edible Wedding Garden (77 objs) -> Orchard 01 - Orange tree and planter, Botanical plaque - Orange, Orchard 02 - Apple tree and planter, Botanical plaque - Apple, Orchard 03 - Peach tree and planter, Botanical plaque - Peach, Orchard 04 - Pear tree and planter, Botanical plaque - Pear ...
+  09 - Meadow Garden and Water Feature (11 objs) -> Meandering meadow knolls - tile path reveal, Natural root flares - orchard and palms, Grape vines - Grounded lower stems, Water feature - Dark natural pond bed, Water feature - Clear lily pond, Water feature - River stone pond rim and cascade, Water feature - Gentle cascade 01, Water feature - Gentle cascade 02 ...
+  10 - Main Floor (Open Plan) (0 objs)
+    Shell (0 objs)
+      Floor and Ceiling (4 objs) -> Main Ceiling - Chalk Plaster, Main Ceiling - Perimeter Light Channel, Core Cove - Ceiling Reveal, Main Floor - Marble Deck
+      Lighting (40 objs) -> Perimeter Wash 01, Perimeter Wash 02, Perimeter Wash 03, Perimeter Wash 04, Perimeter Wash 05, Perimeter Wash 06, Perimeter Wash 07, Perimeter Wash 08 ...
+    Furnishings (0 objs)
+      01 - Master Suite (6 objs) -> Master Suite, Main Floor - Master Suite Carpet, Master Suite - Bedroom Build, MF Master Suite Ambient 1, MF Master Suite Ambient 2, Master Suite - Standing Desk
+      10 - Work Out Bay (3 objs) -> Gym - Build, MF Gym Ambient 1, MF Gym Ambient 2
+      03 - Arrival (31 objs) -> Arrival, Arrival - Console, Arrival - Console | ClassicConsole_01, Arrival - Clock, Arrival - Clock | rig_mantel_clock_01, Arrival - Clock | mantel_clock_01_glass, Arrival - Clock | mantel_clock_01, Arrival - Plant ...
+      04 - Kitchen (6 objs) -> Kitchen, Main Floor - Kitchen Breakfast Table, Upper Kitchen - Counter Run, Upper Kitchen - Bar, MF Kitchen Ambient 1, MF Kitchen Ambient 2
+      05 - Dining (41 objs) -> Dining, Dining - Chair W1, Dining - Chair W1 | dining_chair_02, Dining - Chair E1, Dining - Chair E1 | dining_chair_02, Dining - Chair W2, Dining - Chair W2 | dining_chair_02, Dining - Chair E2 ...
+      06 - Bar Lounge (65 objs) -> Bar Lounge, Main Floor - Bar Lounge Carpet, Bar - Floating Counter, Bar - Counter LED, Bar - Wrapped Shelving, Bar - Brass Foot Rail, Bar - Persian Runner, Bar - Stools ...
+      07 - Media Lounge (24 objs) -> Media Lounge, Media - Main Sofa, Media - Main Sofa | sofa_03, Media - Side Sofa, Media - Side Sofa | sofa_02_Seat, Media - Side Sofa | sofa_02_Base, Media - Lounge Chair, Media - Lounge Chair | mid_century_lounge_chair ...
+      09 - Music Studio (4 objs) -> Main Floor - Quiet Lounge Carpet, Studio - Room, MF Studio Ambient 1, MF Studio Ambient 2
+      09 - Family Photographs (5 objs) -> Family Photograph Wall, Photo Wall Wash 1, Photo Wall Wash 2, Photo Wall Wash 3, Photo Wall Wash 4
+      04 - Kitchen Lighting (9 objs) -> Kitchen Light Fittings, Kitchen Island Downlight 1, Kitchen Island Downlight 2, Kitchen Island Downlight 3, Kitchen Worktop Wash 1, Kitchen Worktop Wash 2, Kitchen Worktop Wash 3, Kitchen Worktop Wash 4 ...
+  Tour Cameras (5 objs) -> Tour - OP Arrival from Stairs, Tour - OP Across the Ring, Tour - OP Window Wall, Tour - OP Long Sweep, Tour - OP Glass Closeup
+  _Asset Templates (excluded) (0 objs)
+    PH Template - side_table_01 (1 objs) -> side_table_01
+    PH Template - ClassicNightstand_01 (1 objs) -> ClassicNightstand_01
+    PH Template - throw_pillows_01 (2 objs) -> throw_pillows_01_pillow02, throw_pillows_01_pillow01
+    PH Template - ceramic_vase_02 (1 objs) -> ceramic_vase_02
+    PH Template - standing_picture_frame_01 (1 objs) -> standing_picture_frame_01
+    PH Template - modern_arm_chair_01 (1 objs) -> modern_arm_chair_01
+    PH Template - potted_plant_01 (4 objs) -> potted_plant_01_stem, potted_plant_01_pot, potted_plant_01_pebbles, potted_plant_01_leaves
+    PH Template - Ottoman_01 (1 objs) -> Ottoman_01
+    PH Template - side_table_tall_01 (1 objs) -> side_table_tall_01
+    PH Template - potted_plant_02 (3 objs) -> potted_plant_02_pot, potted_plant_02_leaves, potted_plant_02_dirt
+    PH Template - ClassicConsole_01 (1 objs) -> ClassicConsole_01
+    PH Template - mantel_clock_01 (3 objs) -> rig_mantel_clock_01, mantel_clock_01_glass, mantel_clock_01
+    PH Template - bar_chair_round_01 (1 objs) -> bar_chair_round_01
+    PH Template - lemon (1 objs) -> lemon
+    PH Template - food_pomegranate_01 (1 objs) -> food_pomegranate_01
+    PH Template - tea_set_01 (10 objs) -> tea_set_01_teapot_01_lid, tea_set_01_teapot_01, tea_set_01_sugar_cup_01_lid, tea_set_01_sugar_cup_01, tea_set_01_saucer_circular_04, tea_set_01_saucer_circular_03, tea_set_01_plate_large_square_01, tea_set_01_plate_large_circular_03 ...
+    PH Template - wooden_display_shelves_01 (4 objs) -> wooden_display_shelves_01_drawer_03, wooden_display_shelves_01_drawer_02, wooden_display_shelves_01_drawer_01, wooden_display_shelves_01
+    PH Template - dining_chair_02 (1 objs) -> dining_chair_02
+    PH Template - strawberry_chocolate_cake (1 objs) -> strawberry_chocolate_cake
+    PH Template - wine_bottles_01 (4 objs) -> wine_bottles_01_champagne, wine_bottles_01_burgundy, wine_bottles_01_bordeaux, wine_bottles_01_alsace
+    PH Template - brass_goblets (3 objs) -> brass_goblet_03, brass_goblet_02, brass_goblet_01
+    PH Template - sofa_02 (2 objs) -> sofa_02_Seat, sofa_02_Base
+    PH Template - coffee_table_round_01 (1 objs) -> coffee_table_round_01
+    PH Template - GreenChair_01 (1 objs) -> GreenChair_01
+    PH Template - sofa_03 (1 objs) -> sofa_03
+    PH Template - mid_century_lounge_chair (1 objs) -> mid_century_lounge_chair
+    PH Template - modern_coffee_table_01 (1 objs) -> modern_coffee_table_01
+    PH Template - gaming_console (2 objs) -> gaming_console_lid, gaming_console
+    PH Template - gamepad (1 objs) -> gamepad
+    PH Template - decorative_book_set_01 (87 objs) -> magazine_01_cover89, magazine_01_cover74, magazine_01_cover73, magazine_01_cover72, magazine_01_cover71, magazine_01_cover53, magazine_01_cover50, magazine_01_cover43 ...
+    PH Template - ArmChair_01 (1 objs) -> ArmChair_01
+    PH Template - chess_set (33 objs) -> piece_rook_white_02, piece_rook_white_01, piece_rook_black_02, piece_rook_black_01, piece_queen_white, piece_queen_black, piece_pawn_white_08, piece_pawn_white_07 ...
+    PH Template - calathea_orbifolia_01 (5 objs) -> calathea_orbifolia_01_e, calathea_orbifolia_01_d, calathea_orbifolia_01_c, calathea_orbifolia_01_b, calathea_orbifolia_01_a
+    PH Template - brass_vase_01 (1 objs) -> brass_vase_01
+    PH Template - pachira_aquatica_01 (8 objs) -> pachira_aquatica_01_leaves_d, pachira_aquatica_01_leaves_c, pachira_aquatica_01_leaves_b, pachira_aquatica_01_leaves_a, pachira_aquatica_01_bark_d, pachira_aquatica_01_bark_c, pachira_aquatica_01_bark_b, pachira_aquatica_01_bark_a
+    PH Template - vintage_grandfather_clock_01 (4 objs) -> vintage_grandfather_clock_01_MinuteHand, vintage_grandfather_clock_01_HourHand, vintage_grandfather_clock_01_Body, rig_vintage_grandfather_clock_01
+    PH Template - vintage_cabinet_01 (8 objs) -> vintage_cabinet_01_door_07, vintage_cabinet_01_door_06, vintage_cabinet_01_door_05, vintage_cabinet_01_door_04, vintage_cabinet_01_door_03, vintage_cabinet_01_door_02, vintage_cabinet_01_door_01, vintage_cabinet_01_body
+    PH Template - marble_bust_01 (1 objs) -> marble_bust_01
+    PH Template - horse_statue_01 (1 objs) -> horse_statue_01
+    PH Template - antique_ceramic_vase_01 (1 objs) -> antique_ceramic_vase_01
+    PH Template - brass_vase_02 (1 objs) -> brass_vase_02
+    PH Template - anthurium_botany_01 (6 objs) -> anthurium_botany_06_f, anthurium_botany_05_e, anthurium_botany_04_d, anthurium_botany_01_c, anthurium_botany_01_b, anthurium_botany_01_a
+    PH Template - fancy_picture_frame_01 (2 objs) -> fancy_picture_frame_01_canvas, fancy_picture_frame_01
+    PH Template - croissant (1 objs) -> croissant
+    PH Template - Chandelier_02 (1 objs) -> Chandelier_02
+    PH Template - book_encyclopedia_set_01 (20 objs) -> book_encyclopedia_set_01_book20, book_encyclopedia_set_01_book19, book_encyclopedia_set_01_book18, book_encyclopedia_set_01_book17, book_encyclopedia_set_01_book16, book_encyclopedia_set_01_book15, book_encyclopedia_set_01_book14, book_encyclopedia_set_01_book13 ...
+  Hero Cameras (2 objs) -> Hero - Kitchen Wide, Hero - Kitchen Detail
+  90 - Environment (Wailau Valley) (62 objs) -> Wailau - Amphitheatre Wall, Wailau - Plateau, Wailau - Valley Floor, Wailau - Pacific, Wailau - Waterfall 01, Wailau - Mist 01, Wailau - Waterfall 02, Wailau - Mist 02 ...
+  10 - Main Floor Interior (0 objs)
+    Lower Deck (0 objs)
+      Library and Media (231 objs) -> Lower Deck - Library Floor, Lower Deck - Library Wall Treatment, Lower Deck - Library Bookcase West, Lower Deck - Library Bookcase East, Library - Main Sofa, Library - Main Sofa | sofa_03, Library - Side Sofa, Library - Side Sofa | sofa_02_Seat ...
+      Bathroom Forward (24 objs) -> Lower Deck - Bathroom Forward Floor, LD Bathroom Forward Ambient A, LD Bathroom Forward Ambient B, LD Bathroom Forward Wash 120, LD Bathroom Forward Wash 330, Lower Deck - Bathroom Forward Fittings, Bathroom Forward - Stool, Bathroom Forward - Stool | Ottoman_01 ...
+      Bedroom One (12 objs) -> Lower Deck - Bedroom One Floor, LD Bedroom One Ambient A, LD Bedroom One Ambient B, LD Bedroom One Wash 570, LD Bedroom One Wash 780, Lower Deck - Bedroom One Carpet, Bedroom One - Bedroom Build, Art - The Scream ...
+      Lounge (173 objs) -> Lower Deck - Lounge Floor, LD Lounge Ambient A, LD Lounge Ambient B, LD Lounge Wash 1020, LD Lounge Wash 1230, Lower Deck - Lounge Joinery, Lounge - Sofa, Lounge - Sofa | sofa_03 ...
+      Kitchen (34 objs) -> Lower Deck - Kitchen Floor, LD Kitchen Ambient A, LD Kitchen Ambient B, LD Kitchen Wash 1470, LD Kitchen Wash 1680, Kitchen - Chair N1, Kitchen - Chair N1 | dining_chair_02, Kitchen - Chair S1 ...
+      Bathroom Aft (24 objs) -> Lower Deck - Bathroom Aft Floor, LD Bathroom Aft Ambient A, LD Bathroom Aft Ambient B, LD Bathroom Aft Wash 1920, LD Bathroom Aft Wash 2130, Lower Deck - Bathroom Aft Fittings, Bathroom Aft - Stool, Bathroom Aft - Stool | Ottoman_01 ...
+      Bedroom Two (12 objs) -> Lower Deck - Bedroom Two Floor, LD Bedroom Two Ambient A, LD Bedroom Two Ambient B, LD Bedroom Two Wash 2370, LD Bedroom Two Wash 2580, Lower Deck - Bedroom Two Carpet, Bedroom Two - Bedroom Build, Art - Las Meninas ...
+      Laundry and Utility (14 objs) -> Lower Deck - Laundry and Utility Floor, Laundry - Appliances and Workshop, Laundry - Folding Table, Laundry - Stools and Baskets, Laundry - 1963 Dodge Dart Convertible, Art - Nighthawks, Art - Waterfall (M.C. Escher), LD Laundry and Utility Ambient 1 ...
+TREE DONE 86
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
