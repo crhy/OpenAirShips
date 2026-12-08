@@ -16,3 +16,8 @@ renders/
 blender/audit/out/*
 !blender/audit/out/audit.md
 blender/audit/*.log
+
+# Unreal walk/audit work (oas-u00): generated commandlet output (json + run logs) is not committed
+blender/unreal/out/*
+!blender/unreal/out/ue_audit.md
+!blender/unreal/out/walk.md
