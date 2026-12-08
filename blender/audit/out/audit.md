@@ -1,6 +1,6 @@
 # UE-readiness audit
 
-Mesh objects audited: 1212  |  total findings: 3426
+Mesh objects audited: 1212  |  total findings: 3304
 
 | check | critical | major | minor | total |
 |-------|----------|-------|-------|-------|
@@ -8,7 +8,6 @@ Mesh objects audited: 1212  |  total findings: 3426
 | lightmap_uv | 0 | 601 | 0 | 601 |
 | loose | 0 | 0 | 24 | 24 |
 | material_fbx | 0 | 1592 | 0 | 1592 |
-| missing_uv | 0 | 122 | 0 | 122 |
 | ngon | 0 | 0 | 200 | 200 |
 | nonmanifold | 0 | 519 | 0 | 519 |
 | outside_export | 0 | 0 | 214 | 214 |
