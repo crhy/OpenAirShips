@@ -1,6 +1,6 @@
 # ue_audit.md - Lvl_AirShip Unreal-side audit (oas-u00)
 
-Actors: 5755 (5236 static meshes, 0 with zero material slots), PlayerStarts: 1, kill-Z: -1048575.0 cm.
+Actors: 5756 (5236 static meshes, 0 with zero material slots), PlayerStarts: 1, kill-Z: -1048575.0 cm.
 Hull bounds reference: Airship_-_Complete_Exterior (mesh Airship_-_Complete_Exterior_Mesh_002)
 lighting: 77 light(s), mobility not queryable from Python - lightmap-UV check delegated to the Blender audit (check lightmap_uv)
 Collision census: 110 walkable + 2344 blocking actors, 0 with collision disabled. Structural floors/decks 32x32-swept: 29 (0 zero-coverage); stairy 32x32-swept: 7 (0 zero-coverage). Avg structural coverage 629/29725 cells.
