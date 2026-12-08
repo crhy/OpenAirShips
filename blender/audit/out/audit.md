@@ -1,11 +1,10 @@
 # UE-readiness audit
 
-Mesh objects audited: 1212  |  total findings: 3478
+Mesh objects audited: 1212  |  total findings: 3426
 
 | check | critical | major | minor | total |
 |-------|----------|-------|-------|-------|
-| floating | 0 | 74 | 0 | 74 |
-| interpenetration | 41 | 0 | 0 | 41 |
+| floating | 0 | 63 | 0 | 63 |
 | lightmap_uv | 0 | 601 | 0 | 601 |
 | loose | 0 | 0 | 24 | 24 |
 | material_fbx | 0 | 1592 | 0 | 1592 |
