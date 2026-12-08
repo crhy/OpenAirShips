@@ -4,27 +4,27 @@ Mode: collision-only capsule sweep in the commandlet. In-game Python driving is 
 
 | route | result | samples | nofloor | block | max z-drop | stair |
 |-------|--------|---------|---------|-------|------------|-------|
-| helix1_up | reached | 260 | 0 | 6 | 0.00 m | yes |
-| helix2_up | nofloor | 260 | 1 | 8 | 0.00 m | yes |
-| helix1_down | reached | 260 | 0 | 6 | 0.16 m | yes |
+| helix1_up | reached | 260 | 0 | 12 | 0.00 m | yes |
+| helix2_up | nofloor | 260 | 1 | 15 | 0.00 m | yes |
+| helix1_down | reached | 260 | 0 | 11 | 0.16 m | yes |
 | main_ring | reached | 217 | 0 | 0 | 0.00 m | no |
 | lower_ring | reached | 169 | 0 | 0 | 0.00 m | no |
 | main_bays | reached | 526 | 0 | 35 | 0.00 m | no |
-| lower_bays | reached | 331 | 0 | 29 | 0.00 m | no |
+| lower_bays | nofloor | 331 | 2 | 34 | 0.00 m | no |
 | sun_deck | reached | 6 | 0 | 0 | 0.00 m | no |
 | egress | reached | 32 | 0 | 4 | 0.00 m | no |
 
 ## Per-route detail
 - **helix1_up** - reached
   - lower deck -> sun deck along exported walk line 1
-  - blocked by {'Central_Staircase_-_Curved_Segment_B': 3, 'Central_Staircase_-_Curved_Segment_A': 3}
+  - blocked by {'Main_Ceiling_-_Chalk_Plaster': 9, 'Central_Staircase_-_Curved_Segment_B': 3}
 - **helix2_up** - nofloor
   - lower deck -> sun deck along exported walk line 2
   - no floor at 1/260 samples, e.g. [[-5.17, 7.23, 18.03]]
-  - blocked by {'Central_Staircase_02_-_Curved_Segment_B': 3, 'Central_Staircase_02_-_Curved_Segment_A': 3, 'Meandering_meadow_knolls_-_tile_path_reveal': 2}
+  - blocked by {'Main_Ceiling_-_Chalk_Plaster': 10, 'Central_Staircase_02_-_Curved_Segment_B': 3, 'Meandering_meadow_knolls_-_tile_path_reveal': 2}
 - **helix1_down** - reached
   - sun deck -> lower deck (down the spiral stair)
-  - blocked by {'Central_Staircase_-_Curved_Segment_A': 3, 'Central_Staircase_-_Curved_Segment_B': 3}
+  - blocked by {'Main_Ceiling_-_Chalk_Plaster': 8, 'Central_Staircase_-_Curved_Segment_B': 3}
 - **main_ring** - reached
   - main-floor circulation ring around the atrium (solid r=14-20 m, validate9)
 - **lower_ring** - reached
@@ -32,14 +32,15 @@ Mode: collision-only capsule sweep in the commandlet. In-game Python driving is 
 - **main_bays** - reached
   - spawn -> every main-floor bay via the ring (Arrival, Master, Quiet, Media, Bar)
   - blocked by {'Studio_-_Mic_Stands': 10, 'Media_-_Main_Sofa___sofa_03': 7, 'Studio_-_Desk': 7, 'Salon_-_Sofa___Sofa_01': 3, 'Salon_-_Flowers___anthurium_botany_01_a': 3}
-- **lower_bays** - reached
+- **lower_bays** - nofloor
   - lower ring -> every lower-deck bay (Library, Lounge, Bedroom One, Bedroom Two)
-  - blocked by {'Lower_Deck_-_Circular_Interior_Wall': 15, 'Lounge_-_Sofa___sofa_03': 5, 'Library_-_Main_Sofa___sofa_03': 4, 'Bedroom_Two_-_Nightstand_1___ClassicNightstand_01': 3, 'Library_-_Coffee_Table___modern_coffee_table_01': 2}
+  - no floor at 2/331 samples, e.g. [[6.06, -11.48, -15.37], [6.06, -11.48, -15.37]]
+  - blocked by {'Lower_Deck_-_Circular_Interior_Wall': 7, 'Library_-_Main_Sofa___sofa_03': 6, 'Lower_Deck_-_Bedroom_One_Floor': 5, 'Lower_Deck_-_Lounge_Floor': 5, 'Bedroom_Two_-_Nightstand_1___ClassicNightstand_01': 3}
 - **sun_deck** - reached
   - sun deck path; only 2 collidable ribbon points measured (validate6/7) - expect NOFLOOR
 - **egress** - reached
   - Arrival bay -> ring -> spawn/PlayerStart (egress)
   - blocked by {'Salon_-_Flowers___anthurium_botany_01_c': 1, 'Salon_-_Flowers_Vase___brass_vase_01': 1, 'Salon_-_Flowers___anthurium_botany_01_a': 1, 'Salon_-_Sofa___Sofa_01': 1}
 
-8/9 routes reached. Not all routes reached - see nofloor/blocked rows above.
+7/9 routes reached. Not all routes reached - see nofloor/blocked rows above.
 Run time: 0.2 s.
