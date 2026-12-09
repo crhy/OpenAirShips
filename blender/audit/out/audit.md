@@ -1,10 +1,9 @@
 # UE-readiness audit
 
-Mesh objects audited: 1212  |  total findings: 2256
+Mesh objects audited: 1212  |  total findings: 2237
 
 | check | critical | major | minor | total |
 |-------|----------|-------|-------|-------|
-| loose | 0 | 0 | 19 | 19 |
 | material_fbx | 0 | 1592 | 0 | 1592 |
 | ngon | 0 | 0 | 30 | 30 |
 | nonmanifold | 0 | 133 | 0 | 133 |
