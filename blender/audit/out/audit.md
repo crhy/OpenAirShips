@@ -1,6 +1,6 @@
 # UE-readiness audit
 
-Mesh objects audited: 1212  |  total findings: 2237
+Mesh objects audited: 1212  |  total findings: 2170
 
 | check | critical | major | minor | total |
 |-------|----------|-------|-------|-------|
@@ -9,7 +9,6 @@ Mesh objects audited: 1212  |  total findings: 2237
 | nonmanifold | 0 | 133 | 0 | 133 |
 | outside_export | 0 | 0 | 214 | 214 |
 | tricount | 0 | 0 | 1 | 1 |
-| unapplied_transform | 0 | 0 | 67 | 67 |
 | zeroarea | 0 | 0 | 200 | 200 |
 
 Severity: critical = breaks walking/collision, major = visibly wrong, minor = polish.
