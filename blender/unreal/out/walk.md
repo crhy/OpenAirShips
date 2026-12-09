@@ -42,4 +42,4 @@ Mode: collision-only capsule sweep in the commandlet. In-game Python driving is 
   - blocked by {'Salon_-_Flowers___anthurium_botany_01_c': 1, 'Salon_-_Flowers_Vase___brass_vase_01': 1, 'Salon_-_Flowers___anthurium_botany_01_a': 1, 'Salon_-_Sofa___Sofa_01': 1}
 
 8/9 routes reached. Not all routes reached - see nofloor/blocked rows above.
-Run time: 0.2 s.
+Run time: 0.6 s.
