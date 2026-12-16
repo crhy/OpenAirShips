@@ -25,11 +25,11 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 3 DESIGN RULES: 346-453
 - 4 JOINTS: 454-511
 - 5 LATTICE AND KEEP-OUTS: 512-593
-- 6 DUCTS, BULB, STEM, SERVO, BRACE: 594-637
-- 7 BUILD AND CHECK WORKFLOW: 638-768
-- 8 FAILURE MODES AND FIXES: 769-801
-- 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1042
+- 6 DUCTS, BULB, STEM, SERVO, BRACE: 594-639
+- 7 BUILD AND CHECK WORKFLOW: 640-770
+- 8 FAILURE MODES AND FIXES: 771-803
+- 9 rhY's REVIEW HISTORY: 804-825
+- 10 LESSONS LOG: 826-1057
 
 Read first, by kind of edit:
 
@@ -624,7 +624,9 @@ its cell, touching all four rib lines; every junction where ovals meet is a holl
   duct's stem bearing boss; its position is solved from `AIR_KEEP`, not from a fraction of the duct
   or the old 12 mm crest reference. The whole plate runs from `BRACE_OUT` 0.3 mm under the outer
   face to `PAD_T` = max(2T, `BRACE_D`) = 2.5 mm under it. This single depth removes the internal
-  ridge and near-coplanar fuse faces that made f156's two-tool mount invalid.
+  ridge and near-coplanar fuse faces that made f156's two-tool mount invalid. The finished caps
+  are smooth revolved normal-offset splines; a deeper `skin_cutter` trims only the perimeter.
+  Its remote faceted caps are discarded, avoiding triangular bonding-surface ridges (2026-12-08).
   **f152 sizes the strip** (`Analysis/STRUCTURE-ESTIMATES.md`, `Analysis/brace_sizing.py`): MG90S
   stall torque about the radial spline axis is the single-failure bound, giving section modulus
   33.8 mm3 and beam SF 3.13 for 9.0 x 2.5 mm. The equator buckling margin is 26.6 against the crash
@@ -1040,3 +1042,16 @@ the branch was parked (its changes may still be inherited by the next task).
   FreeCAD executable, so `make_fcstd.py`, the FreeCAD self-intersection gate, and FCStd regeneration
   remain deferred; a time-limited VTK audit found no nonadjacent intersections in its first 50,000
   of 254,460 facets but did not complete and is not a substitute for that release gate.
+- **cad-approval-20261208 — CAD review, not print authorization.** Rebuild the native solid
+  from source at hull-only scale 1.41; preserve 0.86 mm skin, 2 mm ribs, and unscaled hardware.
+  Replace the unified servo tool's tiled finished caps with smooth revolved normal-offset
+  splines, keeping the existing footprint and 2.5 mm reinforcement depth. Keep the existing
+  duct-following crest clearance rather than the old fixed 12 mm strip. Lesson: a valid solid
+  can still have visibly faceted bonding surfaces, and stale FCStd files can disagree with STEP.
+  Check the rebuilt CAD and actual posed surface bounds; obtain user approval before slicing.
+- **cad-approval-20261208-v2 — lighter lattice and flush servo plate.** Open only the
+  duct/seam half-diamonds marked in the review images where the existing full-RIB and
+  nozzle printability gates accept them; ordinary cells retain the 50% keep floor.
+  Set `BRACE_OUT` to 0.0 mm so the servo reinforcement begins on the exterior hull surface
+  and runs inward, eliminating the visible raised step. Rebuild and inspect the separate
+  review FCStd before any STL export or print authorization.

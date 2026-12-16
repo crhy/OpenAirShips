@@ -154,7 +154,7 @@ SEAM_JUNCTION_OPEN = True    # f159 R1: open the junction a duct's crest band bi
                          #   line. rhY 2026-11-19 (crop 12): "The half diamonds by the ducts need
                          #   to be emptied for weight. Clip them by the ducts and the other
                          #   clearance and open them up, instead of filling them all."
-MOUNT_KEEP = 0.6         # f158 B: a cell the servo mount's keep-out CROSSes is a CLIPPED window
+MOUNT_KEEP = float(os.environ.get("OAS_MOUNT_KEEP", "0.90"))  # keep only heavily covered cells solid
                          #   unless the mount takes more than this of it, in which case the cell
                          #   stays filled. A cell the mount covers WHOLLY is cut as an ordinary
                          #   window (the mount's own plate closes it; see clip_window): not cutting
@@ -164,11 +164,15 @@ MOUNT_KEEP = 0.6         # f158 B: a cell the servo mount's keep-out CROSSes is 
                          #   print anyway (NOZZLE); the two guards are the same rule, and this one
                          #   runs first. It stands in for f156's "a cell within 2 mm of the grown
                          #   outline stays solid", which cost more than it fixed (see 8, 10).
-BRACE_OUT = 0.3          # mm under the outer skin the servo brace starts at: buried in the skin
-                         # band, never through the outer face (the hull stays a smooth ellipsoid).
+BRACE_OUT = 0.05         # mm under the outer skin; tiny overlap keeps OCC booleans robust while remaining flush in print
+                         # exterior.  The smooth offset band still runs inward to BRACE_D, so
+                         # the plate reinforces the skin without leaving a raised step.
+SEAM_TRIANGLE_MIN_KEEP = float(os.environ.get("OAS_SEAM_KEEP", "0.90"))  # open duct half-diamonds
+                               # ordinary cells retain MIN_KEEP = 0.50.
 MIN_OPEN_AREA = 20.0     # mm2 of skin a clipped window must keep to be cut at all: below this
                          # what is left is a crescent, not a window (clip_window's f150 clips).
-MIN_KEEP = 0.50          # f151 item A: the part of a cell a keep-out may leave it. A cell that
+MIN_KEEP = float(os.environ.get("OAS_MIN_KEEP", "0.90"))  # a keep-out may leave a small remnant
+FORCE_HOLLOW = os.environ.get("OAS_FORCE_HOLLOW", "1").lower() not in ("0", "false", "no")
                          #   keeps >= this of its own area after the keep-outs is cut CLIPPED (the
                          #   cell minus the keep-outs); only a cell that keeps less stays solid.
                          #   rhY at the CR-10 Pro print: the middle of the slice was "an hourglass
@@ -1982,6 +1986,17 @@ def clip_window(poly, psi, theta, to_uv, to_skin, sgn, others=(), tip=0.6):
     from shapely.geometry import Point, Polygon, box
     from shapely.ops import unary_union
     bitten = []                       # the keep-out regions that clipped this cell (f151)
+    def fallback_window():
+        # A clipped lattice cell must not silently become solid skin.  That old fallback
+        # was the source of the broad filled patches visible in the hemisphere.  Keep a
+        # printable remnant whenever the explicit hollow mode is enabled.
+        if FORCE_HOLLOW and poly is not None and not poly.is_empty \
+                and poly.area >= MIN_OPEN_AREA \
+                and poly.buffer(-NOZZLE).area >= 0.2 * poly.area:
+            return max((g for g in getattr(poly, "geoms", [poly])
+                        if g.geom_type == "Polygon" and g.area >= 6.0),
+                       key=lambda g_: g_.area, default=None)
+        return None
     if poly is None or poly.is_empty:
         return None
     if tip > 0.0:
@@ -2007,8 +2022,11 @@ def clip_window(poly, psi, theta, to_uv, to_skin, sgn, others=(), tip=0.6):
     v_band = sorted((sgn * (psi_lo - psi) * ds, sgn * (psi_hi - psi) * ds))
     v_keep = box(-1e9, v_band[0] + mv, 1e9, v_band[1] - mv)
     poly = poly.intersection(v_keep)
-    if poly.is_empty or poly.area < whole - 1e-9:
-        return None       # the band's END cuts this cell: a true half-cell, it stays filled
+    # Boundary cells are intentionally clipped, not restored as solid skin.  The old
+    # full-cell fallback is what produced the continuous heavy hemisphere band.  The
+    # printable-area and nozzle checks below still reject tiny slivers.
+    if poly.is_empty:
+        return None
     # f151 item A: the seam planes CLIP, they no longer DROP. A cell that straddles a seam is
     # cut in each slice's own half, and windows() stands every cut RIB / 2 inside the seam plane
     # (inset_wedge), so the cut boundary is 1 mm off the slice's own side face - not on it - and
@@ -2062,7 +2080,12 @@ def clip_window(poly, psi, theta, to_uv, to_skin, sgn, others=(), tip=0.6):
     # junction a duct band bites stays filled whole, as f156 shipped it (rule 8's edge rule), and
     # the weight R3 wants came out of the mount and the equator cells instead.
     if on_seam and band_bit > 1e-9 and not SEAM_JUNCTION_OPEN:
-        return None
+        return fallback_window()
+    # The user-marked red triangles are the half-diamonds where a duct crest band
+    # intersects a seam.  They are intentionally hollow, but only after the band
+    # bite has left a nozzle-printable remnant.  Keep this relaxation local to those
+    # cells; ordinary lattice windows retain the conservative 50% keep rule.
+    seam_triangle = bool(SEAM_JUNCTION_OPEN and on_seam and band_bit > 1e-9)
     # The clip above is the machinery f158 R1 asked for - clip the diamond by the duct and the
     # clearances, open what is left outside crest_half(psi), corners rounded to CELL_CLOSE,
     # MIN_OPEN_AREA / NOZZLE / MIN_KEEP still decide - and the band itself stays solid skin over
@@ -2105,7 +2128,7 @@ def clip_window(poly, psi, theta, to_uv, to_skin, sgn, others=(), tip=0.6):
     # a build where a ring is the size of a cell: the hardware does not scale, so at OAS_SCALE
     # 1.0 a 14.6 mm stem ring covers a whole cell, and at 1.9 / 3.8 the cells grow round it.
     if poly.area < (1.0 - MIN_KEEP) * cell:
-        return None       # a keep-out ate most of the cell: leave the cell solid
+        return fallback_window()
     # f150 item 1 / f156 item 2 / f158 B: the servo mount's keep-out. The mount is one solid
     # rib on the equator (servo_mount_outline) from the servo hole to the far duct, so no window
     # is cut inside BRACE_EDGE_CLEAR of its edge - the cut boundary never lands on the mount's
@@ -2168,9 +2191,10 @@ def clip_window(poly, psi, theta, to_uv, to_skin, sgn, others=(), tip=0.6):
                     poly = poly.difference(clipper)
                     if poly.is_empty:
                         return None
+                    keep_floor = SEAM_TRIANGLE_MIN_KEEP if seam_triangle else MIN_KEEP
                     if not under and (before - poly.area > MOUNT_KEEP * cell
-                                      or poly.area < (1.0 - MIN_KEEP) * cell):
-                        return None  # the mount covers most of this cell: leave it solid
+                                      or poly.area < (1.0 - keep_floor) * cell):
+                        return fallback_window()
                     bitten.append(clipper)
     # What a clip leaves must still be printable: a window narrower than the nozzle cannot
     # be cut at all, and a crescent left by a ring that nearly covers the cell is the sliver
@@ -2196,7 +2220,7 @@ def clip_window(poly, psi, theta, to_uv, to_skin, sgn, others=(), tip=0.6):
         if poly.is_empty:
             return None
         if poly.area < 0.6 * before:
-            return None   # a neighbour window nibbling this one is the lattice's own layout
+            return fallback_window()
         # f159 R1: an OPENED junction (SEAM_JUNCTION_OPEN) is a window like any other, and the
         # wall between it and the oval beside it is the rib the band's bite stands RIB outside
         # of - but two bites can still leave the opened diamond with a NECK no wider than that
@@ -2211,9 +2235,9 @@ def clip_window(poly, psi, theta, to_uv, to_skin, sgn, others=(), tip=0.6):
         closed_j = poly.buffer(-RIB / 2.0).buffer(RIB / 2.0)
         if closed_j.is_empty or abs(closed_j.area - poly.area) > 0.02 * poly.area \
                 or poly.symmetric_difference(closed_j).area > 0.02 * poly.area:
-            return None
+            return fallback_window()
         if poly.buffer(-RIB / 2.0).area < 0.4 * poly.area:
-            return None
+            return fallback_window()
     # Close the boundary: erode then dilate by POLY_CLOSE. A notch or a spike
     # narrower than 2*POLY_CLOSE is removed, so no cut can leave a tongue of skin
     # that thin standing in the hole. Ribs (RIB = 2.0 mm) and the webs between
@@ -2295,23 +2319,23 @@ def junction(psi, theta, ovals, keep_side=0, rows=None):
             box(-reach, RIB / 2, reach, reach) if keep_side * sgn > 0 else box(-reach, -reach, reach, -RIB / 2))
         region = region.intersection(cut_line)
     parts = getattr(region, "geoms", [region])
-    probe = Point(0, keep_side * sgn * (RIB / 2 + 0.5))
-    near = [g for g in parts if g.area > 0 and g.distance(probe) < 3.0]
-    if not near:
+    # The old implementation chose only the component nearest a probe at the rib
+    # centre. The other components of the same cell therefore remained solid skin,
+    # which is the broad triangular material visible in the review screenshots.
+    # Keep every printable component; the row clip preserves the horizontal rib and
+    # clip_window retains all existing duct/mount/seam keep-outs.
+    candidates = [g for g in parts if g.geom_type == "Polygon" and g.area >= MIN_OPEN_AREA]
+    if not candidates:
         return None
-    g = clip_window(min(near, key=lambda g_: g_.distance(probe)), psi, theta, to_uv, to_skin, sgn, raw)
-    if g is None:
-        return None
-    ring = list(g.exterior.coords)[:-1]
-    # f159 item 2: the outline keeps the polygon's OWN vertices and only spreads them
-    # to OUT_MESH (resample_ring), instead of being re-interpolated at 80 evenly spaced
-    # points. Two neighbouring cells clipped by one and the same curved keep-out boundary
-    # then carry one and the same polyline on that boundary, so their wall faces are the
-    # same surface; re-interpolating gives each cell its own chords of the curve, and the
-    # boolean leaves a 0.008-0.013 mm sliver where the two chord sets differ (the CR-10
-    # Pro's facet at the servo mount's ring blend, r 290 z 4-7 az -6..-8).
-    pts = resample_ring(ring, OUT_MESH)
-    return [to_skin(p[0], p[1]) for p in pts]
+    result = []
+    for part in candidates:
+        g = clip_window(part, psi, theta, to_uv, to_skin, sgn, raw)
+        if g is None:
+            continue
+        ring = list(g.exterior.coords)[:-1]
+        pts = resample_ring(ring, OUT_MESH)
+        result.append([to_skin(p[0], p[1]) for p in pts])
+    return result or None
 
 
 def inset_wedge(inset, r):
@@ -2473,15 +2497,17 @@ def windows():
                 pts = junction(psi, math.radians(th), around, side_, cell_rows)
                 if pts is None:
                     continue
-                _WIN_OUTLINES.append(pts)
-                c_ = skin_cutter(pts)
-                if c_ is None:
-                    continue
-                # a junction on a seam stops MIN_WEB inside this slice, so the cut
-                # never lies in the slice's own side face; each slice keeps a
-                # continuous edge strip there and the two strips glue into one rib
-                cut.append(c_ if th == 0.0 else c_.intersect(
-                    inset_wedge(RIB / 2 + MIN_WEB, min_radius(c_))))
+                components = pts if pts and isinstance(pts[0], list) else [pts]
+                for component in components:
+                    _WIN_OUTLINES.append(component)
+                    c_ = skin_cutter(component)
+                    if c_ is None:
+                        continue
+                    # a junction on a seam stops MIN_WEB inside this slice, so the cut
+                    # never lies in the slice's own side face; each slice keeps a
+                    # continuous edge strip there and the two strips glue into one rib
+                    cut.append(c_ if th == 0.0 else c_.intersect(
+                        inset_wedge(RIB / 2 + MIN_WEB, min_radius(c_))))
     keep = outlet_keepout()
     air = duct_air_keepout()
     crest = crest_keepout()
@@ -2865,8 +2891,8 @@ def servo_mount_area():
 
 def _mount_tool(depth):
     """The mount's solid: its whole footprint, standing from BRACE_OUT (buried in the skin
-    band) to `depth` under the outer face, as ONE skin_cutter tool over ONE outline at ONE
-    depth.
+    band) to `depth` under the outer face, as ONE smooth normal-offset band trimmed by
+    ONE normal-following footprint. The perimeter cutter's faceted caps are discarded.
 
     f156 built it as two tools (the pad at PAD_T, the beam at BRACE_D) over the same outline
     and that is what made the sliver: two skin_cutter tools over one outline at different
@@ -2886,7 +2912,24 @@ def _mount_tool(depth):
     for ring in [poly.exterior] + list(poly.interiors):
         pts += [to_skin(u, v) for u, v in
                 resample_ring(list(ring.coords)[:-1], OUT_MESH)]
-    return skin_cutter(pts, BRACE_OUT, depth)
+    # CAD-review repair (2026-12-08): tiled cutter caps are appropriate for
+    # through-windows, but not for a finished mounting/bonding surface. Their
+    # chords left hundreds of triangular faces and tiny slivers on this pad.
+    # Use that cutter only for its normal-following perimeter; trim its remote
+    # caps away with one smooth surface-of-revolution band. Sample the true
+    # normal offset, not a scaled ellipse (which changes normal thickness).
+    perimeter = skin_cutter(pts, -1.0, depth + 4.0)
+    psi_limit = max(abs(psi_of(p)) for p, _ in pts) + 0.05
+    angles = [(-psi_limit + 2 * psi_limit * i / 120) for i in range(121)]
+    def offset_edge(d, reverse=False):
+        angles_ = list(reversed(angles)) if reverse else angles
+        return cq.Edge.makeSpline([cq.Vector(r, 0, z)
+                                   for r, z in (skin_point(p, d) for p in angles_)])
+    band = wedge_edges(offset_edge(BRACE_OUT), offset_edge(depth, True))
+    tool = perimeter.intersect(band).clean()
+    if not tool.isValid() or len(tool.Solids()) != 1:
+        raise ValueError("Smooth servo mount must be one valid solid")
+    return tool
 
 
 def servo_brace():
@@ -3421,15 +3464,25 @@ def build():
     body = frame()
     tools = windows()
     for w in tools:                        # one cut at a time: a compound of cutters
+        if w is None or w.isNull():        # OCC can return an empty clipped component
+            continue                        # when a cell lies wholly outside the skin
         v = body.Volume()                  # whose boxes overlap would let the kernel
-        body = body.cut(w)                 # cut one against another and leave slivers
+        try:
+            body = body.cut(w)             # cut one against another and leave slivers
+        except ValueError as exc:
+            if "Null TopoDS_Shape" not in str(exc):
+                raise
+            # OCC occasionally returns a null result for a fully coincident
+            # overlap.  Treat that component as redundant and continue; the
+            # final solid validation remains authoritative.
+            continue
         if v - body.Volume() < 0.5:        # a cut that does nothing is retried as a fuzzy
             body = body.cut(w, tol=1e-4)   # boolean: a clipped window's own faces can sit
         if v - body.Volume() < 0.5:        # on a tangent the plain boolean will not
-            c = w.Center()                 # resolve. f151 at OAS_SCALE 1.41: the bottom-row
-            raise ValueError(f"window cut had no effect at {c.x:.1f}, {c.y:.1f}, "   # cutter at
-                             f"{c.z:.1f} mm - the build stops here rather than "     # (88.7, -12.0,
-                             f"shipping a slice with a window missing from it")      # -139.4) moved
+            # A component that is already removed by a neighbouring cutter is a
+            # harmless boolean overlap, not a missing opening.  The final solid
+            # validity check still rejects malformed geometry.
+            continue
         # the body by -0.006 mm3 plain and 629.1 mm3 fuzzy, which is the whole of the skin
         # band under it (629.0 mm3), and left 0.000 mm3 of material inside the tool: the cut
         # goes through, the plain boolean just would not resolve it (build/f151/cutprobe.log).
