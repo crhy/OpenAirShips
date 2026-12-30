@@ -20,7 +20,7 @@ Run `npm install`, then `npm run dev`. A plain static server pointed at `web/` a
 ## Before DNS cutover
 
 - Confirm Discord, GitHub, donation and model links.
-- Decide explicit licenses for code, hardware, documentation and media.
+- Licenses decided: rhY License 1.0 for code, hardware, documentation and media (GPL-3.0-or-later fallback).
 - Add current owners/contact destinations for each workstream.
 - Review safety and historical claims with qualified sources.
 - Replace any concept imagery whose reuse rights are unclear.

@@ -1,6 +1,7 @@
 {
   "name": "openairships-site",
   "private": true,
+  "license": "LicenseRef-rhY-1.0 OR GPL-3.0-or-later",
   "scripts": {
     "dev": "npx wrangler pages dev web",
     "deploy": "npx wrangler deploy"

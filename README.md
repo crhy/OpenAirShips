@@ -9,7 +9,7 @@ All relevant information is on http://OpenAirShips.com. Pop in and join the conv
 
 ![OpenAirShips 1026 v0.2.1, double Kobra size, self-contained](CurrentModel/Renders/v0.2-double-Kobra-ship.png)
 
-The first buildable OpenAirShip is a 3D-printable model. It has a smooth ellipsoid hull of printed slices, a shrouded fan in a smooth central intake, and vectoring air-multiplier thrusters on the equator. Everything is open source.
+The first buildable OpenAirShip is a 3D-printable model. It has a smooth ellipsoid hull of printed slices, a shrouded fan in a smooth central intake, and vectoring air-multiplier thrusters on the equator. Everything is open source under the [rhY License 1.0](LICENSE) (GPL-3.0-or-later fallback).
 
 ### New in v0.2.1 (October 2026)
 - **Flush fan housing:** each thrust duct now runs straight on from the fan housing, with no step inside or out. The ducts hug the hull curve all the way from the fan.
