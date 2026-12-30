@@ -1,0 +1,51 @@
+# cs-openairships-verify-close-1 — which OpenAirShips issues are really done?
+
+Checked against today's default branch: `origin/HEAD` = `origin/main` = `a92e792` (oas-f015 audit
+reports). Working tree was clean at that commit; no code or test was changed. Every verdict below
+comes from a command run on this checkout, not from a note, a commit message or a merged branch.
+
+## Verdict table
+
+| Issue | Verdict | Proof (command run on `origin/main` @ a92e792, and its result) | What is left |
+|---|---|---|---|
+| #1 | NOT DONE | `git ls-tree origin/main CurrentModel/Analysis/ --name-only` lists no `print_mass.py` and no `PRINT-MASS.md` — f076's whole deliverable is on unmerged `origin/strata/f076-openairships-printed-mass-budget` (51b0a52) and `origin/parked/mg-openairships-2` (7f1f512). `airship_slice.py:71` still reads `T = 0.86`, one wall. Measured mean wall (2V/A, trimesh): the 2024 model #1 was filed against, `OldFiles/PrintFiles/926/PieSlice926-v0.1-8T.stl`, is **0.823 mm**; today's `PieSlice1026-v0.2.1-8T.stl` is **0.849 mm** and the intake tube **0.861 mm**. | Nothing on main implements the half-thickness revision. The premise is also false as measured: the model was never at double thickness, and 0.43 mm is below the 0.4 mm-nozzle airtight minimum f076 measured. rhY must pick the lever (foam material, part count, geometry) and a target mass for the whole assembly; then the parametric wall/rib revision and the weighing/load tests. |
+| #23 | NOT DONE | `grep -rin "swim deck\|swimdeck\|retractable\|8 feet\|eight feet" --include=*.md --include=*.py .` → **0 hits** in the repo. The merged oas-f001 work (a724d38) is 260 collidable tread pads per spiral stair plus `Gym_-_Pool_Steps` collision — walkability only. `blender/unreal/out/walk.md` on main: 8/9 routes reached, and its `egress` route is "Arrival bay → ring → spawn/PlayerStart", 32 samples, entirely inside the ship. | The whole ask: the stair continuing past the lower-deck hub to the hull edge, extending ~2.4 m beyond the hull, a lowerable circular swim deck past the last step, and all of it retracting into the hull bottom for flight. None of it exists in the blend, the level or the repo. |
+| #24 | NOT DONE | The level is not in version control: `git ls-tree origin/main -r --name-only \| grep -iE "\.umap\|\.blend"` → **0 files** (`*.blend` is git-ignored). The only committed evidence is `blender/audit/out/audit.md` — 1212 meshes, **2036 findings** (1592 material_fbx, 133 nonmanifold, 214 outside_export, 66 zeroarea, 30 ngon, 1 tricount) — and `blender/unreal/out/walk.md`, 8/9 reached with `lower_bays` nofloor at 2/331 samples. The three named tasks (oas-f002 hull UVs on 40 actors, oas-f004 on 122 `missing_uv`, oas-f006 on 601 `lightmap_uv`) are UV/collision hygiene and cover none of the 30 listed items. | All 30 items: thrust-pipe wall conformity, bannisters, washer/dryer/shower glass, jungle foliage/waterfalls/clouds/ocean, window-bottom gaps, sink occlusions and fixtures, glowing bottles, plant placement, the library screen, bed/gym/music-room, kitchen, drop ceiling lights, art in the hub, glowing cushions, washed-out carpets, over-lit plants, the bust, books, the garage printer and bench, flush computer desks, hub coat racks/footwear/bikes, bar LEDs, the picture-wall swath, jacuzzi textures, the floating armoire, uniform floors/ceilings, sun-deck and exterior textures, the flat ground under the ship, the missing sun-deck water feature, and the bathroom mirrors. Each needs the level opened in Unreal and a render. |
+| #25 | NOT DONE | The named work is mesh hygiene, not the valley: oas-f015 triangulated 110 dissolve-merge ngons (11a0b5f) and oas-plan ran read-only planning rounds. oas-plan's last comment (2026-12-09, round 11) reports the audits **byte-identical** to the committed report — Blender 2036 findings, UE 0, walk 8/9 — and "zero honestly plannable fix groups", with no repo changes. No render or level file is committed to compare against the 23 reference photos. | The valley's actual look: terrain, foliage, waterfalls, clouds and the ocean matching rhY's references. Needs the level in Unreal, a Movie Render Queue pass, and rhY's eyes on the result. |
+| #26 | NOT DONE | f006's own gate **fails on main**: `web/assets/docs/openairships-builder-guide.pdf` and `web/assets/models/openairship-wedge.stl` exist but `grep -q 'href="/assets/docs/openairships-builder-guide.pdf"' web/plan.html` and the `get-involved.html` STL link both miss, and `grep -qi 'ai concept' vidz/Manifest` misses. Also: meta description on **1 of 11** pages (only `build.html`), canonical/OG/Twitter on **0 of 11**, single-word titles (Alberto, Contact, FAQ, Plan, Team), **52 of 72** `<img>` with `alt=""`, no `<nav>` in any HTML (injected by `web/assets/site.js`), no Gallery/Progress page, `mainfloorb.png` still byte-identical to `main-floor-concept.png` (md5 `518eccac…`), the five unused images and both unused Veo videos still in `web/assets`, no `LICENSE`, no `CONTRIBUTING.md`, hero video autoplays (`reduceMotion` in `site.js` only gates `.reveal` animations, and there is no pause control), and the contact form mailtos `rhy@leperkhanz.com` hardcoded at `web/assets/site.js:49`. Only 3 `.webp` exist in `web/`, all under `images/alberto/` — no Unreal render has replaced any concept image. | Essentially the whole issue: the Unreal render set and its saved cameras, the file swaps and deletions, the WebP/`srcset`/lazy work, alt text, metadata, the nav in HTML, the menu grouping, Gallery and Downloads pages, the footer, the contact form, LICENSE/CONTRIBUTING/README, and merging f006's link work. |
+| #36 | NOT DONE | Two halves, both measured. **CAD:** all 15 current `CurrentModel/CAD Files/**/*.FCStd` open in FreeCAD 26.3.0 with real solids (probe: `objs/solids/faces/vol` per file, 0 failures), but **10 of the repo's 37** FCStd are 2-byte files containing only `\r\n` and fail with "Invalid project file" — all in `OldFiles` (`PieSlice1223{,b,c}`, `AirShipWhole`, `xmasPieSlice23`, `airship pie slice 1024`, `OASpieslice124`, `1230Pie`, two obelisk assies). **Print:** `check_outputs.py --pass "--only print"` on main gives **11 PASS / 13 FAIL of 24**; the double-Kobra build rhY actually prints fails 9 of its 12 files with walls of **0.012 mm** (206 facets under the 0.4 mm nozzle, 73 under the 0.2 mm layer), 0.015, 0.023, 0.048 and 0.06 mm, and the KobraMax slices sit at 0.121–0.128 mm. `PieSlice1026-v0.2.1-8T-CR10Pro.stl` is reported "vs STEP **DIFFERENT**" from its own CAD. All 69 committed STLs are watertight single bodies (trimesh), so the gaps are sub-nozzle walls, not holes. Of the three named tasks, f153's `CONSTRUCTION-NOTES.md` **is** on main and its checker passes (`check_construction_notes.py`, rc=0, 1060 lines, 11 sections, 371 citations current), and f155's `FLOAT-DESIGN-STUDY.md` is on main and regenerates (`float_design_study.py`, rc=0, recommends concept C at +250 g) — but neither fixes a print or a CAD defect. f154's branch is **not** merged, so its servo-pad fix is absent: main's `PieSlice1026-v0.2.1-8T-CR10Pro.stl` FAILS the very gate f154 required. `check_cad.py` (rhY's queued c02 B-rep checker) is not on main either. | rhY's own 2026-11-24 slicer review is the standing verdict: D1 seam cracks through solid parts, D2 gap under the servo-mount plate, D3 loose pieces, D4 unintended slots through the top rim band, D5 overlapping lattice ovals. His new rule — work on the CAD (`airship_slice.py` → STEP), gate the B-rep and fixed-view renders, export STL last — is unimplemented on main. The 13 failing slices need the geometry fixed, the 10 empty FCStd need real content or removal, and c01/c02 need merging. |
+
+## How each was tested
+
+Commands run from `/home/rhy/strata-fleet/repos/OpenAirShips` at `a92e792`, nothing modified:
+
+- Branch merge state: `git merge-base --is-ancestor <branch> origin/main` for all 52 remote branches
+  and the local `oas-*` branches. Result: **every** `f0xx`/`f1xx`/`mg-*`/`c0x` branch is unmerged;
+  only the `oas-*` (Blender/Unreal) work reached main.
+- Issue #1: `git ls-tree origin/main CurrentModel/Analysis/`; `grep -n "^T =" airship_slice.py`;
+  trimesh `2*volume/area` on the 2024 and current bench slices and on an intake tube.
+- Issue #23: repo-wide grep for the swim deck / retraction / 8-foot language; read
+  `blender/unreal/out/walk.md` and the merged oas-f001 commit.
+- Issues #24/#25: `git ls-tree` for level files; read the committed `blender/audit/out/audit.md`,
+  `blender/unreal/out/ue_audit.md` and `blender/unreal/out/walk.md`; read each issue's comments.
+- Issue #26: ran f006's own gate line by line; counted `<img alt=""`, meta/canonical/OG tags,
+  titles, `.webp` files; `md5sum` on the duplicate pair; checked for LICENSE/CONTRIBUTING.
+- Issue #36: FreeCAD probe over all 37 FCStd (`CurrentModel/Analysis/build/cs-verify/fcstd_probe.py`);
+  `check_outputs.py --pass "--only print"` (24 files) and on `OldFiles/PrintFiles/926`;
+  trimesh watertight/parts sweep over all 69 STLs; `check_construction_notes.py`.
+
+Scratch (git-ignored): `CurrentModel/Analysis/build/cs-verify/` — `fcstd.log`, `fcstd_all.log`,
+`checkprint.log`, `stlsweep.log`, `old926.log`, `floatstudy.log`, the two probe scripts.
+
+## Summary
+
+- All six issues are NOT DONE against today's main (a92e792); none can be closed.
+- The only work that reached main is the oas-* Blender/Unreal mesh hygiene (f001-f015): UV layers,
+  collision, triangulation. Every f0xx/f1xx CAD-and-website task is on an unmerged branch.
+- #36's two halves measured separately: all 15 current FCStd open in FreeCAD, but 10 of the repo's
+  37 are 2-byte empty files, and 13 of 24 print STLs fail the repo's own checker with walls down to
+  0.012 mm on the double-Kobra build.
+- #1's premise is false as measured — the model was already 0.82 mm in 2024 and is 0.85-0.86 mm now,
+  at the 0.4 mm-nozzle airtight minimum — so rhY must choose the weight lever, not the wall.
+- #24, #25 and #23 all need the Unreal level, which is not in version control; nothing in the repo can
+  prove a visual fix, only rhY's eyes in the editor can.
