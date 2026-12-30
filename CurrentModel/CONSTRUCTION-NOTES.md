@@ -19,17 +19,18 @@ Everything below is measured unless it says otherwise, and the task that measure
 
 ## 0 INDEX
 
-- 0 INDEX: 20-51
-- 1 FRAMES: 52-132
-- 2 GENERATOR MAP: 133-345
-- 3 DESIGN RULES: 346-453
-- 4 JOINTS: 454-511
-- 5 LATTICE AND KEEP-OUTS: 512-593
-- 6 DUCTS, BULB, STEM, SERVO, BRACE: 594-637
-- 7 BUILD AND CHECK WORKFLOW: 638-768
-- 8 FAILURE MODES AND FIXES: 769-801
-- 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1060
+- 0 INDEX: 20-52
+- 1 FRAMES: 53-133
+- 2 GENERATOR MAP: 134-346
+- 3 DESIGN RULES: 347-454
+- 4 JOINTS: 455-512
+- 5 LATTICE AND KEEP-OUTS: 513-594
+- 6 DUCTS, BULB, STEM, SERVO, BRACE: 595-638
+- 7 BUILD AND CHECK WORKFLOW: 639-769
+- 8 FAILURE MODES AND FIXES: 770-802
+- 9 rhY's REVIEW HISTORY: 803-824
+- 10 LESSONS LOG: 825-1134
+- 11 CHECKS — CAD, not STL: 1135-1179
 
 Read first, by kind of edit:
 
@@ -1058,3 +1059,121 @@ the branch was parked (its changes may still be inherited by the next task).
   renderers on latency and still be useless for a keep-out B-rep pipeline. Full write-up with the
   claim-by-claim verdicts in `docs/research/forma.md`; mesh-level checks stay on
   `Analysis/check_outputs.py`.
+
+- **c02 CAD checker + fixed views - OK.** Wrote `CurrentModel/Analysis/check_cad.py`
+  (B-rep checks on the STEP: solids, outer shells, BRepCheck, sliver faces, short edges,
+  hairline face gaps, internal faces) and `CurrentModel/Analysis/render_views.py` (six fixed
+  views, hidden lines off, 1200 px PNGs, close-up boxes from the `SERVO_T` / `DUCT_BULB`
+  constants). The CR10Pro STEP fails on main's own file: 13599 sliver faces of 14862, 8368
+  short edges of 43901, hairline gaps in the pairs the bbox sweep keeps - see
+  `CurrentModel/Analysis/build/mg-openairships-2/cad-cr10.json`. Worked: the bbox-gap sweep (a
+  bbox gap is a lower bound on the face distance) plus skipping shared-edge neighbours cut the
+  candidate pairs; forked chunk workers with a SIG_DFL alarm survive `BRepExtrema`'s hangs and
+  segfaults on this model's BSpline soup. Differently: the mesh checker
+  (`Analysis/check_outputs.py`) says PASS while the B-rep is full of slivers - check the CAD
+  before tessellating, every task, section 11.
+
+- **mg-openairships-2 bring the old branches' checking tools to main - OK.** Brought over
+  `check_cad.py`, `check_flush.py`, `print_mass.py`, `render_views.py`, `PRINT-MASS.md` and the
+  f156/f158 summaries from `origin/strata/mg-openairships`, no STEP/STL/FCStd/SVG and no
+  `Analysis/build/`. Ran each against main's own files: `check_flush.py` PASS (scale 1 max dev
+  +0.000 mm, scale 1.41 max dev +0.000 mm, 0 verts over 0.05 mm), `print_mass.py` exit 0 and
+  --check reports PRINT-MASS.md unchanged, `check_cad.py` FAIL on the CR10Pro STEP. Fixed on
+  the way: print_mass.py's STL reader now accepts a NUL-filled binary header (the CR10Pro slice
+  has one), its line citations into `CAD Files/SimplifiedSlice/README.md`, `FLOAT.md` and
+  `DESIGN-CONSTRAINTS.md` were re-pointed at main's current lines, and the hull-mass claim became
+  a delta column because main ships the pre-f158 bench slice (246.1 cm3 measured against the 214
+  cm3 recorded). `CAD Files/Propulsion/README.md` took the branch's three corrected numbers.
+
+## Summary: f156 before / after
+
+| | before (main 8c3224c, f154) | after (f156) |
+|---|---|---|
+| bench 8T slice | 30.76 cm3 = 38.1 g PLA | 33.76 cm3 = 41.9 g PLA |
+| CR-10 Pro slice (scale 1.41) | 45.08 cm3 = 55.9 g PLA | 58.38 cm3 = 72.4 g PLA |
+| lattice windows, bench | 36 | 40 (item 3 opens cells the 12 mm band used to close; item 2's keep-out closes others) |
+| solid skin beside a duct seam | 12.00 mm each side (`CREST_BAND`) | 6.0-7.0 mm (`crest_half`), 0 above the bulb |
+| seam junctions the band bites | half solid, half slit | filled whole |
+| servo mount | 42.4 x 28.2 mm rounded rectangle + a separate 9.0 x 2.5 beam, 1190 mm2 | one waisted outline, 2370 mm2, least radius 6.00 mm, bracket footprint 95.4 % covered, bonded area 977 mm2 |
+| worst SF of the mount | beam 3.13, pad plate 3.25 | beam 3.13, pad plate 3.25, bond 314, peel 916 (`brace_sizing.py --check` PASS) |
+| outer-surface flushness over the mount | +0.000 mm proud of the hull ellipse (11,562 points) | +0.000 mm proud |
+| duct bore in the print STL | facets 1.25 mm on a side, 0.0154 mm inside the true R 12 tube | facets ~0.7 mm, ~0.005 mm inside |
+| mesh | 0.03 mm / 0.1 rad, 115,658 facets, 9.7 MB | 0.015 mm / 0.05 rad, ~205,000 facets, 17.5 MB (cap 90 MB) |
+| wall minimum, bench / CR-10 Pro | 0.42 mm / 0.44 mm | 0.005 mm at 2 facets by the mount's taper - NOT YET PASSING, see section 10 f156 |
+
+## Summary: f158 before / after
+
+| | before (f156, parked) | after (f158) |
+|---|---|---|
+| bench 8T slice | 33.76 cm3 = 41.9 g PLA | 30.97 cm3 = 38.4 g PLA |
+| CR-10 Pro slice (scale 1.41) | 58.38 cm3 = 72.4 g PLA | 48.58 cm3 = 60.2 g PLA — 12.2 g off, the 60.0 g gate is 0.2 g away |
+| wall minimum, bench / CR-10 Pro | 0.007 mm (8 facets) / 0.005 mm — FAILS | 0.341 mm — bench **PASS** / 0.013 mm at 1 facet, 0 mm2 — CR-10 Pro, the blend's tangent join, still FAIL |
+| checker verdict, bench / CR-10 Pro | FAIL / FAIL | **PASS** (`Analysis/build/f158/gate.txt`) / FAIL by one 0 mm2 facet and 0.2 g |
+| self-intersecting mesh at 1.41 | no | no (the standoffs `PAD_RING_CLEAR` 2.5 / `BRACE_EDGE_CLEAR` 2.5 removed it: `build/f158/cr10-r6.log`) |
+| lattice windows cut, bench | 40 | 40 — but the cells the mount crosses are now CLIPPED, not filled, and the mount carries one depth instead of two |
+| servo mount | one waisted outline, 2370 mm2, two depths (pad 1.5 / beam 2.5), bulb flare + rounded cap | ring + one blend + `BRACE_W` strip, 2129 mm2, ONE depth 2.5, no flare / bulb / cap |
+| mass by region, bench (equator / by-duct / rest) | 4.72 / 11.20 / 16.87 cm3 | 5.18 / 10.22 / 14.49 cm3 |
+| seam junctions the band bites | filled whole | clip machinery in (`clip_window`, a `RIB` further out of the band), shipped closed: `SEAM_JUNCTION_OPEN` False |
+| worst SF of the mount | beam 3.13, pad plate 3.25, bond 314, peel 916 | beam 3.13, pad plate 9.02, bond 314, peel 916 (`brace_sizing.py --check` PASS) |
+| outer-surface flushness over the mount | +0.000 mm | +0.000 mm (unchanged) |
+
+Two faults f158 leaves open, measured not guessed:
+
+- **one wall reading, 0.013 mm at one facet** (r 290, z 4, az -6), where the ring's cosine blend
+  meets the strip's side face. The join is tangent (C1) by construction, so a ray through a facet
+  there hits the same continuous surface 0.013 mm away — the checker's grazing filter skipped 9
+  such hits and kept this one. It is 0 mm2 of material, not a wall: the fix is either a graze rule
+  that ignores a hit on the *same* face, or an outline whose blend does not touch the strip's
+  side line. Growing the lattice clip instead (+0.1, then +0.03) is the wrong fix: it put the
+  self-intersections back at every mesh deflection (`build/f158/cr10-r7.log`, `cr10-r8.log`).
+- **0.2 g over the 60 g gate**: 48.58 cm3 = 60.2 g at 1.41 (the gate wants 48.39 cm3). The slice
+  went 72.4 -> 60.2 g, so rhY's "shave it down 10 grams" is met and then some, but the gate is
+  absolute. The next step measured here is not to shave the mount (it is at SF 3.13 with a 9.0 mm
+  strip) but one more clipped cell, or `PAD_RING_CLEAR` back toward 2.0 mm.
+
+
+## 11 CHECKS — CAD, not STL
+
+New rule (rhY 2026-11-23): work on the CAD, not the STL. Every AirShip task edits the CAD
+script, regenerates the STEP, and gates on `CurrentModel/Analysis/check_cad.py` plus the renders;
+STLs are exported only at the end. The mesh checkers (section 7.2) stay as the print-time gate,
+but a B-rep sliver or an internal face survives the fuse long before a tessellation can see it,
+so the CAD check runs first.
+
+The CAD checker:
+
+    /home/rhy/.venvs/cadquery/bin/python -I CurrentModel/Analysis/check_cad.py \
+        "CurrentModel/CAD Files/SimplifiedSlice/airship pie slice 1026 CR10Pro.step" \
+        --json CurrentModel/Analysis/build/<task>/cad.json
+
+Exits 1 with one line per failure and prints counts plus the worst 10 locations per check. It
+checks the STEP's B-rep for: more than one solid; more than one outer shell; an invalid shape
+(BRepCheck_Analyzer); faces under 1.0 mm2 (sliver walls); edges under 0.2 mm (pinched seams);
+pairs of faces closer than 0.2 mm but not touching (hairline gaps and seam cracks, measured with
+BRepExtrema on the pairs whose bounding boxes come within 0.2 mm); and faces with material on
+both sides (0.05 mm along +/- the surface normal is inside the solid twice — a face two solids
+shared before the fuse). On main's CR10Pro STEP (2026-12-30, 14862 faces, 43901 edges): 13599
+sliver faces, 8368 short edges, hairline gaps in the pairs the bbox sweep keeps, internal faces —
+`CurrentModel/Analysis/build/mg-openairships-2/cad-cr10.json`.
+
+The fixed views:
+
+    /home/rhy/.venvs/cadquery/bin/python -I CurrentModel/Analysis/render_views.py \
+        "CurrentModel/CAD Files/SimplifiedSlice/airship pie slice 1026 CR10Pro.step" \
+        CurrentModel/Analysis/build/<task>/renders
+
+Six views: iso front, iso back, top, side, and close-ups of the servo mount and the duct bulb.
+The close-up boxes come from the `SERVO_T` spline-hole centre and the `DUCT_BULB` dome centre in
+`CurrentModel/CAD Files/SimplifiedSlice/airship_slice.py`, rotated onto the slice's seam; the
+views are CadQuery SVG exports with hidden lines off, converted to 1200 px PNGs with
+rsvg-convert. The CAD is never modified.
+
+The printed mass, measured from the print STLs:
+
+    python3 CurrentModel/Analysis/print_mass.py            # writes PRINT-MASS.md
+    python3 CurrentModel/Analysis/print_mass.py --check    # fails if it differs
+
+60 STLs, no CAD kernel, no slicer. `CurrentModel/Analysis/check_flush.py` is the flush gate on a
+printed STL: it rescales the mesh by the shipped `OAS_SCALE` and measures how far its vertices sit
+from the hull ellipse. On main's files both slices are flush (max dev +0.000 mm at scale 1 and at
+scale 1.41).
