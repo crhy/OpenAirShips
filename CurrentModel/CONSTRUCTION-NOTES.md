@@ -29,7 +29,7 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 638-768
 - 8 FAILURE MODES AND FIXES: 769-801
 - 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1060
+- 10 LESSONS LOG: 824-1077
 
 Read first, by kind of edit:
 
@@ -1058,3 +1058,20 @@ the branch was parked (its changes may still be inherited by the next task).
   renderers on latency and still be useless for a keep-out B-rep pipeline. Full write-up with the
   claim-by-claim verdicts in `docs/research/forma.md`; mesh-level checks stay on
   `Analysis/check_outputs.py`.
+- **xa8 UE diagnostic (OpenAirShips #8) — the level opens; two comment bugs fixed.** Headless open
+  on UE 5.8.0-55116800 (-nullrhi commandlet): Lvl_AirShip loads with 5,770 actors; the repo copy
+  `blender/unreal/OpenAirShips.uproject` pins EngineAssociation "5.8.0" (the live project had "";
+  backup OpenAirShips.uproject.pre-xa8 beside it). jordanchua07-glitch: walk_test.py opened
+  routes.json's absolute helix_source at import, so a machine without that external file lost all
+  9 routes to FileNotFoundError although only 3 use it; now a lazy repo-first load from the
+  vendored `blender/unreal/walk_lines.json`, helix routes report missing-lanes instead of crashing.
+  016-ops: foliage was filtered AFTER the sweep, so the trace ended on a prop and hid the wall
+  behind it; foliage actors now go into capsule_trace_multi's ignore list in both floor_support and
+  step_block. `blender/unreal/test_walk_test.py`: the HEAD walk_test fails at import
+  (FileNotFoundError), the fixed one passes 10/10. Re-run on UE 5.8.0 (editor under xvfb, tick
+  design): 9 routes, 8 reached, 0 fell — lower_bays still nofloor 2/331 at the same (6.06, -11.48),
+  so those two misses are NOT caused by foliage filtering; the cause stays open. Engine-side
+  blockers from the open log: .NET fxr dir missing, ONNX Runtime lib missing (NNE), ToolsetRegistry
+  python init ImportError, Landmass content references missing; the Sep 26 MI_Manny_02_New LoadError
+  is a FirstPerson-template gap. Laptop reproduction and the recording stay with rhY; details in
+  `docs/unreal-diagnostic-report.md` (xa8 section).

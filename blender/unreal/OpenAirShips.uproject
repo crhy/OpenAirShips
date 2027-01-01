@@ -1,0 +1,59 @@
+{
+ "FileVersion": 3,
+ "EngineAssociation": "5.8.0",
+ "Category": "",
+ "Description": "OpenAirShips - walkable AirShip level",
+ "Plugins": [
+  {
+   "Name": "ModelingToolsEditorMode",
+   "Enabled": true,
+   "TargetAllowList": [
+    "Editor"
+   ]
+  },
+  {
+   "Name": "GameplayStateTree",
+   "Enabled": true
+  },
+  {
+   "Name": "PythonScriptPlugin",
+   "Enabled": true
+  },
+  {
+   "Name": "EditorScriptingUtilities",
+   "Enabled": true
+  },
+  {
+   "Name": "Interchange",
+   "Enabled": true
+  },
+  {
+   "Name": "InterchangeEditor",
+   "Enabled": true
+  },
+  {
+   "Name": "InterchangeAssets",
+   "Enabled": true
+  },
+  {
+   "Name": "ConsoleVariables",
+   "Enabled": false
+  },
+  {
+   "Name": "ConcertSyncCore",
+   "Enabled": false
+  },
+  {
+   "Name": "ConcertSyncClient",
+   "Enabled": false
+  },
+  {
+   "Name": "MultiUserClient",
+   "Enabled": false
+  },
+  {
+   "Name": "DisasterRecoveryClient",
+   "Enabled": false
+  }
+ ]
+}

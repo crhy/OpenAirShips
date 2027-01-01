@@ -167,3 +167,82 @@ After the Drive project is available locally, the next PR should add:
 - one known-good target engine version.
 
 That would turn the project from an external-link handoff into a reproducible Unreal collaboration target.
+
+## 2027-01-01 update (task xa8): measured state, fixed bugs, cleanup backlog
+
+### The project is no longer external-only
+
+- Live project: `/media/rhy/data/OpenAirShipsUE` - `Config/`, `Content/` (9.9 GB), `Scripts/`,
+  `Saved/Logs/`, and `Lvl_AirShip_pre_f006..f015.umap` backups. `Content/AirShip/Lvl_AirShip.umap`
+  is 12,143,389 bytes, modified Dec 8 (after the Sep 26 walk run in `Saved/Logs/walk.log`).
+- Engine on this machine: UE 5.8.0-55116800+++UE5+Release-5.8 at
+  `/media/rhy/data/Linux_Unreal_Engine_5.8.0` (the path `walk_airship.sh` uses). Comment probes
+  elsewhere ran 5.8.3/5.8.4/5.9.
+- `OpenAirShips.uproject` had `"EngineAssociation": ""` - the version contract this report asked
+  for was still missing. Pinned to `"5.8.0"` (original kept as `OpenAirShips.uproject.pre-xa8`);
+  the repo copy is now `blender/unreal/OpenAirShips.uproject`.
+- Plugins (from the .uproject): ModelingToolsEditorMode (Editor only), GameplayStateTree,
+  PythonScriptPlugin, EditorScriptingUtilities, Interchange, InterchangeEditor, InterchangeAssets;
+  disabled: ConsoleVariables, ConcertSyncCore, ConcertSyncClient, MultiUserClient,
+  DisasterRecoveryClient. No Marketplace plugin is required.
+
+### Headless open - verified 2027-01-01 (-nullrhi commandlet)
+
+`Lvl_AirShip` loads: world `Lvl_AirShip`, 5,770 actors - 5,236 StaticMeshActor, 58 PointLight,
+17 SpotLight, 2 SkeletalMeshActor, 451 bare Actor, and one each of DirectionalLight,
+SkyAtmosphere, SkyLight, PostProcessVolume, PlayerStart, VolumetricCloud. Evidence:
+`blender/unreal/out/open_diag_xa8.json` (out/ is git-ignored; numbers recorded here).
+
+Blockers found in the open log, all engine-side and non-fatal:
+
+1. .NET host fxr directory missing (`Engine/Binaries/ThirdParty/DotNet/10.0/linux-x64/host/fxr`).
+2. ONNX Runtime library missing (`libonnxruntime.so.1.24`, NNE plugin) - NNE runtimes unavailable.
+3. ToolsetRegistry experimental plugin Python init ImportError (`cannot import name 'tests'`).
+4. `ModuleNotFoundError: No module named '_distutils_hack'` - python init noise.
+5. Project-side: `/Landmass/Landscape/BlueprintBrushes/...` references missing (the Landmass
+   plugin binary mounts, its content does not). Warning only; the level loads.
+6. From the Sep 26 game-mode run: LoadError `/Game/Characters/Mannequins/Materials/Manny/MI_Manny_02_New`
+   - a FirstPerson-template mannequin material absent from Engine Templates/High. Irrelevant to
+   the airship level; safe to ignore for the vertical slice.
+
+The "will not load reliably on a laptop" claim is still untested: it needs rhY's target laptop.
+
+### Bug reports from the issue comments - fixed in this task
+
+- jordanchua07-glitch: `blender/unreal/walk_test.py` opened routes.json's absolute `helix_source`
+  at import, so on any machine without that external file the whole run died with
+  FileNotFoundError although only 3 of 9 routes use it. Fixed: lazy repo-first loading
+  (vendored `blender/unreal/walk_lines.json`, 24 KB, copied from the live Scripts/), helix routes
+  report `missing-lanes` instead of crashing, and `gen_routes.py` now writes a relative
+  `helix_source`. Regression test `blender/unreal/test_walk_test.py`: the HEAD walk_test fails at
+  import with FileNotFoundError; the fixed one passes 10/10.
+- 016-ops: foliage was filtered AFTER the sweep, so a blocking prop ended the hit list and hid the
+  wall/floor behind it (the two lower_bays nofloor misses at (6.06, -11.48)). Fixed: foliage actors
+  now go into `capsule_trace_multi`'s ignore list in both `floor_support` and `step_block`, so hits
+  continue past plants to the real surface.
+
+### Cleanup backlog (in order)
+
+1. DONE (xa8): pin the engine version, repo .uproject copy, vendored walk_lines.json.
+2. DONE (xa8): portable walk input + foliage ignore list + regression test; walk baseline re-run.
+3. Asset manifest for the 9.9 GB Content: original vs Marketplace/Quixel, license status (rhY).
+4. Replace the Google Drive archives in `CurrentModel/Unreal Level` with a GitHub Release zip +
+   checksum, or Git LFS.
+5. Laptop reproduction: open on the target laptop, record GPU/scalability profile and what fails.
+6. Baseline lighting pass + the 30-90 s recording (needs a GPU editor session; the paid visual pass
+   starts once this contract exists, per the owner triage).
+
+### Walk baseline after the fix
+
+Re-run on UE 5.8.0 headless (full editor under xvfb, -nullrhi, walk_test's committed tick design
+fired via a temporary Content/Python hook, deleted after): **9 routes, 8 reached, 0 fell** - same
+as the December baseline. lower_bays is still nofloor at the same 2/331 samples at (6.06, -11.48),
+so the foliage-ignore fix did NOT recover those two misses: at those samples the cause is not
+post-sweep foliage filtering (016-ops's own "cause still open" stands). Only number that moved:
+lower_bays blocks 33 -> 34 (Library sofa caught one sample more often, now that the trace passes
+through plants). Evidence: `blender/unreal/out/walk.md` (committed) and walk.json (git-ignored),
+run log CurrentModel/Analysis/build/xa8/walk5.log.
+
+Harness note for future UE runs on this machine: the `-run=pythonscript` commandlet exits before
+any slate tick and never builds the collision scene (every route reads nofloor), so walk_test's
+tick design needs the normally-launched editor under xvfb with a Content/Python init hook.
