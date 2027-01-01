@@ -20,9 +20,7 @@ for o in list(bpy.data.objects):
     o.matrix_parent_inverse=Matrix.Identity(4)
     o.matrix_basis=t.matrix_world.copy() if t else Matrix.Identity(4)
     R['bone_fixed'].append(o.name)
-for o in list(bpy.data.objects):
-    if o.type=='ARMATURE' and o.parent and o.name.startswith('Workshop - Bench Vice |'):
-        bpy.data.objects.remove(o, do_unlink=True)
+# the bench vice's own armature stays: removing it orphaned its bone-bound parts to the origin
 bpy.context.view_layer.update()
 def pts(o): return [m.matrix_world@v.co for m in G.hier(o) if m.type=='MESH' for v in m.data.vertices]
 def top_of(o, at_xy):

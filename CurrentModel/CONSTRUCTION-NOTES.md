@@ -29,7 +29,7 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 638-768
 - 8 FAILURE MODES AND FIXES: 769-801
 - 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1060
+- 10 LESSONS LOG: 824-1082
 
 Read first, by kind of edit:
 
@@ -1058,3 +1058,25 @@ the branch was parked (its changes may still be inherited by the next task).
   renderers on latency and still be useless for a keep-out B-rep pipeline. Full write-up with the
   claim-by-claim verdicts in `docs/research/forma.md`; mesh-level checks stay on
   `Analysis/check_outputs.py`.
+- **xa22 laundry/utility bay (issue #22) — rebuilt on the current master — OK.** The bay's contents
+  had been saved into `AirShip - Structural Complete.blend`, which is missing (`blender/README.md`),
+  and the master named in `blender/CURRENT` held only plants, shelves and an ottoman in the Laundry
+  and Utility collection. Rebuilt with the repo's own re-runnable chain — `blender/build_laundry_issue22.py`
+  (v1 primitives), `cleanup_pass_2.py` (workbench + tools), `blender/laundry_final_v2_backup.py` (v2),
+  `blender/laundry_final.py` (v3, rhY round 3), `blender/workshop_bench_printer.py`,
+  `blender/workshop_vice.py`, `blender/workshop_dress.py`, `blender/workshop_snap.py`,
+  `blender/workshop_cart_move.py`, `blender/import_skylark.py` and `blender/vice_fix_xa22.py` — run
+  headless in order against the oas-f015 master: four real washer/dryer units in a straight run
+  tangent to the core wall on one side of the door (run bearing 327.32°), scribed quartz folding
+  counter, backsplash and wall cabinet; steel shelving and a 2.6 m butcher-block workbench (vise,
+  3D printer, 16 tools) flush to the core wall on the other side; tool chest on the cart; 1953 Buick
+  Skylark (5.39 m) mid-bay. Two defects the chain itself caused, both fixed: `blender/workshop_dress.py`
+  deleted the bench vice's armature, orphaning its bone-bound parts to the world origin (audit:
+  floating at z≈0) — the three-line kill is gone and `blender/vice_fix_xa22.py` reseats the vice
+  (frame base 0.001 m above the bench top) and slides the tape measure off the printer (0.024 m
+  clear); v1's cleanup deleted the bay's light objects, so the first render was black (mean luminance
+  2.8/255) — `blender/relight_rooms.py` restores the room lights and the render is 105.7/255, beside
+  the September one at 107.1. Saved as `AirShip - xa22 laundry utility room.blend`, `blender/CURRENT`
+  updated. Lesson: when the master blend is lost, the repo's script chain is the reconstruction
+  source — run it end to end, then verify with a probe, the read-only audit and a render, because the
+  chain's own deletes (props, lights) can undo what earlier steps built.
