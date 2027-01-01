@@ -13,6 +13,7 @@ import interior_lib as L
 import openplan_lib as O
 CX,CY=0.923723,0.925320
 R={'kitchens':[]}
+BUILT=[]
 
 white  = L.solid_mat('Kitchen - Solid White', (0.95,0.95,0.94,1), roughness=0.16, coat=0.7)
 worktop= L.solid_mat('Kitchen - White Worktop', (0.96,0.96,0.95,1), roughness=0.07, coat=0.9)
@@ -28,6 +29,19 @@ def clear(names, col):
         if any(k in nm for k in names):
             if o.get('polyhaven_asset'): L.remove_hierarchy(nm)
             else: bpy.data.objects.remove(o, do_unlink=True)
+
+def mesh_health(objs):
+    """Per-object B-rep-style health: verts/faces, non-manifold edges, zero-area faces, loose verts."""
+    rep={}
+    for o in objs:
+        bm=bmesh.new(); bm.from_mesh(o.data); bm.faces.ensure_lookup_table()
+        nm_e=sum(1 for e in bm.edges if not e.is_manifold)
+        za=sum(1 for f in bm.faces if f.calc_area()<1e-9)
+        loose=sum(1 for v in bm.verts if not v.link_faces)
+        rep[o.name]={'verts':len(bm.verts),'faces':len(bm.faces),
+                     'nonmanifold_edges':nm_e,'zero_area_faces':za,'loose_verts':loose}
+        bm.free()
+    return rep
 
 def kitchen(tag, col, C, Z, r_window, half_bay):
     """r_window = radius of the glass; half_bay = usable half arc."""
@@ -60,7 +74,7 @@ def kitchen(tag, col, C, Z, r_window, half_bay):
     m.sector(fa-1.9, fa+1.9, RUN_R-0.40, RUN_R+0.40, Z, Z+2.05, steel, step_deg=0.5)
     fp=L.P(fa, RUN_R-0.42, Z)
     m.box((0.04,0.05,1.20),(fp[0],fp[1],Z+1.20), steel, yaw=math.radians(fa))
-    m.build(col, uv_scale=1.0, smooth_angle=35)
+    BUILT.append(m.build(col, uv_scale=1.0, smooth_angle=35))
 
     # ---- the bar: follows the window curve, gaps for egress, round supports
     m=L.Mesh('%s - Bar'%tag)
@@ -81,7 +95,7 @@ def kitchen(tag, col, C, Z, r_window, half_bay):
             supports.append(a)
             p=L.P(a, BAR_R, Z)
             m.cylinder(0.055, 1.00, (p[0],p[1], Z+0.50), white, segments=20)
-    m.build(col, uv_scale=1.0, smooth_angle=35)
+    BUILT.append(m.build(col, uv_scale=1.0, smooth_angle=35))
     R['kitchens'].append({'tag':tag,'bay':C,'run_r':round(RUN_R,2),'bar_r':round(BAR_R,2),
                           'arc':[round(a0,1),round(a1,1)],'supports':len(supports)})
 
@@ -93,7 +107,8 @@ for c in bpy.data.collections:
     if c.name=='Kitchen': lower=c; break
 if lower:
     clear(('Kitchen - Island','Kitchen - Stool','Kitchen - Shelves','Kitchen - Herbs',
-           'Kitchen - Tea','Kitchen - Dining'), lower)
+           'Kitchen - Tea','Kitchen - Dining','Kitchen - Chair','Kitchen - Croissant',
+           'Kitchen - Fruit Bowl','Kitchen - Lemons'), lower)
     # drop the old built joinery
     for nm in ('Lower Deck - Kitchen Joinery','Lower Deck - Kitchen Dining Table'):
         o=bpy.data.objects.get(nm)
@@ -110,7 +125,8 @@ if up is None:
         if c.name.endswith('Kitchen') and c is not lower: up=c; break
 if up:
     clear(('Kitchen - Island Stool','Kitchen - Breakfast','Kitchen - Dresser',
-           'Kitchen - Croissants','Kitchen - Dishwasher','Kitchen - Herb'), up)
+            'Kitchen - Croissants','Kitchen - Dishwasher','Kitchen - Herb',
+            'Kitchen - Fruit','Kitchen - Fruit Bowl'), up)
     zm=bpy.data.objects.get('Kitchen')
     if zm and zm.type=='MESH':
         bm=bmesh.new(); bm.from_mesh(zm.data); bm.faces.ensure_lookup_table()
@@ -123,6 +139,8 @@ if up:
     kitchen('Upper Kitchen', up, 157.5, Z, 29.30, 16.0)
 
 bpy.context.view_layer.update()
-with open(ROOT+'recovery_review/kitchens.json','w') as f: json.dump(R,f,indent=1)
-bpy.ops.wm.save_as_mainfile(filepath=ROOT+'AirShip - Structural Complete.blend')
-print('KITCHENS OK', R['kitchens'])
+R['health'] = mesh_health(BUILT)
+with open(ROOT+'recovery_review/kitchens_xa17.json','w') as f: json.dump(R,f,indent=1)
+bpy.ops.wm.save_as_mainfile(filepath=ROOT+'AirShip - xa17 kitchens.blend')
+print('KITCHENS XA17 OK', R['kitchens'])
+print('HEALTH XA17', R['health'])

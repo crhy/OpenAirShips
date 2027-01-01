@@ -29,7 +29,7 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 638-768
 - 8 FAILURE MODES AND FIXES: 769-801
 - 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1060
+- 10 LESSONS LOG: 824-1074
 
 Read first, by kind of edit:
 
@@ -1058,3 +1058,17 @@ the branch was parked (its changes may still be inherited by the next task).
   renderers on latency and still be useless for a keep-out B-rep pipeline. Full write-up with the
   claim-by-claim verdicts in `docs/research/forma.md`; mesh-level checks stay on
   `Analysis/check_outputs.py`.
+- **xa17 interior kitchens (issue #17) built on the live master.** The September issue-17 script
+  `blender/build_kitchens_issue17.py` had never been run against the f015+ lineage: both candidate
+  masters (Structural Complete, xa18 bedrooms) still carried the old upper island (868-vert zone
+  mesh, r 22.8-29.9) and the lower-deck joinery + dining table. Run against the xa18 bedrooms
+  master it cleared the old props (dining chairs, fruit bowls, lemons, croissant, joinery, table),
+  zeroed the old upper island mesh, and built identical kitchens on both decks at bay 157.5: white
+  counter run with sink + hob at r 24.63 (lower) / 27.85 (upper), spanning 21.3 deg — two thirds of
+  the 32 deg usable bay — cabinetry below except at the dishwasher, sink and wine-fridge bays, steel
+  fridge at the run's end facing the core, and a rounded white bar inboard toward the central bore
+  at r 20.48 / 23.70 with two egress gaps and 8 floor-to-underside supports each at ~1.22 m (4 ft)
+  spacing. All four new meshes watertight (0 non-manifold edges, 0 zero-area faces, 0 loose verts).
+  Saved AirShip - xa17 kitchens.blend, CURRENT updated; CPU Cycles renders of both kitchens (mean
+  luminance 137.5 lower / 192.5 upper, not black) in recovery_review/kitchens_xa17. This task's
+  model could not view the renders (no image input); the visual check is left to rhY/Claude.
