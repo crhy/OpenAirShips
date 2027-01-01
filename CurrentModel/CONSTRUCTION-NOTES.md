@@ -29,7 +29,7 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 638-768
 - 8 FAILURE MODES AND FIXES: 769-801
 - 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1060
+- 10 LESSONS LOG: 824-1076
 
 Read first, by kind of edit:
 
@@ -1040,7 +1040,23 @@ the branch was parked (its changes may still be inherited by the next task).
   FreeCAD executable, so `make_fcstd.py`, the FreeCAD self-intersection gate, and FCStd regeneration
   remain deferred; a time-limited VTK audit found no nonadjacent intersections in its first 50,000
   of 254,460 facets but did not complete and is not a substitute for that release gate.
-- **c03 Forma (wrong-nebula/forma) evaluated for our CAD, renders and the UE level — SKIP.** Forma
+- **xa19 issue #19 — pipe-wall art, ring floor, doorway passage floor.** The September issue-19 work
+  was done against the missing "AirShip - Structural Complete.blend", so the f015-lineage master had
+  no art and no ring floor: the feature scripts were re-run on the current master with three fixes.
+  `blender/hang_pipe_art.py`: the Escher slot is Waterfall per the issue, and the Library bay's
+  bookcases blocked the chord face-ray (only 14 of 16 hung), so a perpendicular probe 8 deg into the
+  bay from the pier is used when the first hit is not a pipe partition — all 16 pipe faces now carry
+  a work at true aspect ratio, clear-area fill 0.85-0.89. `blender/build_ring_floor.py`: material
+  "OP - Polished White Marble" does not exist in the current master, now "LD - Pale Marble"; ring
+  floor 1328 faces / 1536.9 m2. The hull-deck copy still could not reach the eight doorway-bearing
+  passages (700 gap cells in the r 13.5-26 band, identical before and after the ring floor), so
+  `blender/doorway_floor_xa19.py` adds eight flat passage sectors (r 13.6-22.0, +-12 deg, 2 mm under
+  the room floors): 2304 faces / 501.0 m2, lifting band coverage from 80.9 % to 94.4 % (84 cells left,
+  the two library-furniture nooks at 280 and 306 deg plus scattered bay edges). Master saved as "AirShip - xa19 pipe art and ring
+  floor.blend" and recorded in `blender/CURRENT`; /media/rhy/data is at 100 % (~544 M free after the
+  save), old September blends untouched. Lesson: when a master lineage loses a feature, re-run the
+  feature scripts on the current master and fix stale references (materials, save paths); verify
+  floor coverage with `blender/lower_deck_map.py`'s ASCII grid, not only the builder's own area print.
   is a two-day-old agent-authored GPL Rust polyhedral **mesh** engine for agents (booleans, bevel,
   loft, CLI/WASM/MCP, a 4 ms zero-GPU 4-view PNG renderer), not a B-rep CAD and not a Blender
   rewrite: no analytic surfaces, fillets or constraints, STEP is export-only and faceted, and it

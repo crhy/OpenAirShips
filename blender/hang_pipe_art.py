@@ -19,7 +19,7 @@ WORKS=[('Mona Lisa','mona_lisa'),('The Starry Night','starry_night'),
        ('American Gothic','american_gothic'),('The Night Watch','night_watch'),
        ('Las Meninas','las_meninas'),('The Great Wave off Kanagawa','great_wave'),
        ('Water Lilies','water_lilies'),('The Creation of Adam','creation_of_adam'),
-       ('Nighthawks','nighthawks'),('Convex and Concave (M.C. Escher)','escher_convex_concave')]
+       ('Nighthawks','nighthawks'),('Waterfall (M.C. Escher)','escher_waterfall')]
 BAYS=[(22.5,'Bathroom Forward'),(67.5,'Bedroom One'),(112.5,'Lounge'),(157.5,'Kitchen'),
       (202.5,'Bathroom Aft'),(247.5,'Bedroom Two'),(292.5,'Library and Media'),(337.5,'Laundry and Utility')]
 R={'art':[]}
@@ -49,6 +49,13 @@ for C,room in BAYS:
         o=P2(C,16.3).to_3d(); o.z=-13.2; t=P2(pier,16.3).to_3d(); t.z=-13.2
         h,l,n,i,ob,mw=scn.ray_cast(dg,o,(t-o).normalized(),distance=12)
         if not h: continue
+        if 'Pipe Partition' not in ob.name:
+            # furniture stands between bay centre and the pier (Library bay bookcases):
+            # probe the partition face perpendicularly, 8 deg into the bay from the pier
+            sgn=1 if (C-pier)%360<180 else -1
+            o=P2(pier+8*sgn,15.0).to_3d(); o.z=-13.2; t=P2(pier,15.0).to_3d(); t.z=-13.2
+            h,l,n,i,ob,mw=scn.ray_cast(dg,o,(t-o).normalized(),distance=6)
+            if not h: continue
         nrm=Vector((n.x,n.y)).normalized()
         if nrm.dot((o-l).to_2d())<0: nrm=-nrm            # face back into the room
         b_face=math.degrees(math.atan2(l.y-CY,l.x-CX))
@@ -110,6 +117,5 @@ for C,room in BAYS:
                          'clear_rect_m':[round(Wm,2),round(Hm,2)],'fill':round(W*H/(Wm*Hm),2),'r':round(rc,2),'z':round(zc,2)})
 bpy.context.view_layer.update()
 json.dump(R,open(ROOT+'recovery_review/pipe_art.json','w'),indent=1)
-bpy.ops.wm.save_as_mainfile(filepath=ROOT+'AirShip - Structural Complete.blend')
 print('ART OK',len(R['art']))
 for a in R['art']: print('ART',a['work'][:26].ljust(26),a['room'][:16].ljust(16),'%.2f x %.2f m'%(a['w_m'],a['h_m']),'of clear',a['clear_rect_m'])
