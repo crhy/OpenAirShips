@@ -2,7 +2,7 @@
 
 Reads AirShip - Structural Complete.blend (the chain's working master), prints the bay's
 state, and saves 'AirShip - xa20 music studio bay.blend' next to it per blender/README.md."""
-import bpy, json, mathutils
+import bpy, json, math, mathutils
 ROOT = '/media/rhy/data/OpenAirShipsBlender/'
 R = {}
 col = bpy.data.collections.get('09 - Music Studio')

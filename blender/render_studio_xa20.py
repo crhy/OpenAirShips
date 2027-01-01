@@ -19,12 +19,16 @@ scn.render.resolution_x = 1280; scn.render.resolution_y = 720
 col = bpy.data.collections['09 - Music Studio']
 out = ROOT + '/recovery_review/main_floor'
 os.makedirs(out, exist_ok=True)
-cam1 = L.camera('MF Studio Cam xa20a', L.P(C - 20.0, 12.5, Z + 1.6), L.P(C + 8.5, 26.0, Z + 0.8), col, lens=21.0)
+# view 1: from inside the bay near the 315 guitar panel, across the carpet to the
+# drums, the desk and the 360 string panel (kept clear of the inner corner speaker)
+cam1 = L.camera('MF Studio Cam xa20a', L.P(C - 21.0, 15.5, Z + 1.6), L.P(C + 14.5, 24.5, Z + 0.9), col, lens=21.0)
 scn.camera = cam1
 scn.render.filepath = out + '/337_studio_xa20.png'
 print('>>> rendering studio xa20 view 1'); sys.stdout.flush()
 bpy.ops.render.render(write_still=True)
-cam2 = L.camera('MF Studio Cam xa20b', L.P(C + 18.0, 27.5, Z + 1.6), L.P(C - 6.0, 16.0, Z + 0.9), col, lens=21.0)
+# view 2: from the window side near the 360 pipe looking back in at the piano, the desk
+# and the 315 guitar panel
+cam2 = L.camera('MF Studio Cam xa20b', L.P(C + 15.5, 24.5, Z + 1.6), L.P(C - 7.5, 15.5, Z + 0.9), col, lens=21.0)
 scn.camera = cam2
 scn.render.filepath = out + '/337_studio_xa20_inboard.png'
 print('>>> rendering studio xa20 view 2'); sys.stdout.flush()

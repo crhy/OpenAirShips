@@ -153,7 +153,11 @@ def panel_band(m, b0, b1, z0, z1, t_in, t_out, mat, nb=16):
 prof = []
 b = 315.4
 while b <= 359.6:
-    rf = pipe_r(b, MF + 0.5)
+    # floor-level hull/pipe surface: the band BVH hits the pipe's room-side wall here
+    # (21.8 at the pipes, 29.69 mid-bay); at MF+0.5/1.0 mid-bay it reads null.
+    rf = pipe_r(b, MF + 0.1)
+    if rf is None:
+        rf = pipe_r(b, MF + 0.5)
     if rf is None:
         rf = pipe_r(b, MF + 1.0)
     if rf:
@@ -513,7 +517,7 @@ m.build(col, uv_scale=1.0, smooth_angle=45)
 
 # ---- lights (the bay's own were lost with the old master) ----------------------
 for i, dr in enumerate((23.4, 27.4)):
-    L.light('MF Studio Ambient %d' % (i + 1), 'AREA', P(C, dr, -9.47), 250, col,
+    L.light('MF Studio Ambient %d' % (i + 1), 'AREA', P(C, dr, -9.47), 130, col,
             color=(1.0, 0.92, 0.82), size=3.2)
 
 R['studio'] = {'bay': C, 'piano': 331.0, 'drums': 343.5, 'pipes': [315.0, 360.0], 'desk': DR}
