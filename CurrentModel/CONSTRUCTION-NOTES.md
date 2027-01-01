@@ -29,7 +29,7 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 638-768
 - 8 FAILURE MODES AND FIXES: 769-801
 - 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1060
+- 10 LESSONS LOG: 824-1076
 
 Read first, by kind of edit:
 
@@ -1058,3 +1058,19 @@ the branch was parked (its changes may still be inherited by the next task).
   renderers on latency and still be useless for a keep-out B-rep pipeline. Full write-up with the
   claim-by-claim verdicts in `docs/research/forma.md`; mesh-level checks stay on
   `Analysis/check_outputs.py`.
+- **xa20 Music Studio Bay upper floor — OK.** Issue 20's bay was lost from the live master (the old
+  `08 - Quiet Lounge` was one merged mesh, 147 objects, 0 lights, no studio content), so
+  `blender/build_studio_xa20.py` rebuilds it on the current master: cream carpet swept across the
+  whole bay floor, white piano and drum kit facing the central intake bore, white panels hugging
+  the room-side face of each thrust pipe at 315 and 360 with acoustic/classical/jazz-hollowbody
+  guitars hung on the 315 side and a white bass/cello/violin hung nearer the drums, the i24/i25
+  desk group (engineer inboard facing the band and window, white Mackie sound board, subwoofer
+  monitors, computer) between drums and piano, white guitar cables hung beside the panels, four
+  white stage speakers on white subwoofers at the corners, two area lights. Task master
+  `AirShip - xa20 music studio bay.blend`: 797 objects in `09 - Music Studio`, verified by
+  `studio_saveas_xa20.py`; two CPU Cycles renders (`recovery_review/main_floor/337_studio_xa20*.png`,
+  mean 221-223, cream 88 %, p1 124-161 — bright by design, the bay is all white; visual look
+  deferred to rhY). What worked: carpet edge sampled at floor level (the band BVH reads null
+  mid-bay at MF+0.5/1.0 — the first carpet was two pipe-hugging arcs); cameras inside the bay (view 2
+  stood outside the hull near the 360 pipe and rendered black); 130 W area lights (250 W blew the
+  first render to mean 223/255). Lesson: sample the hull at the height you actually use.
