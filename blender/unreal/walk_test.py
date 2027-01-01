@@ -15,8 +15,25 @@ import unreal, json, os, time, math, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out')
 ROUTES = json.load(open(os.path.join(HERE, 'routes.json')))
-WL = json.load(open(ROUTES['helix_source']))
+_WL = None
 ST = {'n': 0, 'h': None, 'waited': 0}
+
+
+def walk_lines():
+    """Helix lanes, loaded lazily and repo-first (jordanchua07-glitch, issue #8): the old
+    import-time open of routes.json's absolute helix_source killed the whole run on any machine
+    without that external file, though only the 3 helix routes need it. A vendored copy next to
+    this script is preferred; helix_source is the fallback."""
+    global _WL
+    if _WL is None:
+        cands = [os.path.join(HERE, 'walk_lines.json'), ROUTES.get('helix_source')]
+        for p in cands:
+            if p and os.path.exists(p):
+                _WL = json.load(open(p))
+                break
+        else:
+            raise FileNotFoundError('walk_lines.json not found; looked in: %s' % cands)
+    return _WL
 TT = unreal.TraceTypeQuery.TRACE_TYPE_QUERY1
 STEP_M = 0.5           # sample spacing along a route (Blender metres)
 FALL_M = 1.0           # z drop that counts as a fall on a non-stair route
@@ -36,7 +53,7 @@ def ue(p, dz=0.0):
 def expand(r):
     """Route -> list of [x,y,z] Blender metres (foot path)."""
     if 'helix' in r:
-        pts = [list(p) for p in WL[r['helix']][r['lane']]]
+        pts = [list(p) for p in walk_lines()[r['helix']][r['lane']]]
         return list(reversed(pts)) if r.get('reverse') else pts
     if 'ring' in r:
         rg = r['ring']
@@ -63,7 +80,18 @@ def resample(pts, step=STEP_M):
     return out
 
 
-def floor_support(world, p):
+def foliage_actors(world):
+    """Foliage actors for the trace ignore list (016-ops, issue #8): filtering hits AFTER the
+    sweep leaves the sweep terminated on the prop, so a wall/deck behind a plant is never seen.
+    Ignoring them in the trace lets hits continue to the real surface."""
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    try:
+        return [a for a in eas.get_all_level_actors() if is_fol(a.get_actor_label())]
+    except Exception:
+        return []
+
+
+def floor_support(world, p, fol):
     """Upward surface within ~1.2 m below the foot? Returns actor label or None.
 
     The capsule is 94 + 32 = 126 cm tall below its centre, so the start must sit 126 cm above the
@@ -77,7 +105,7 @@ def floor_support(world, p):
     v = ue(p)
     hits = unreal.SystemLibrary.capsule_trace_multi(
         world, unreal.Vector(v.x, v.y, v.z + 126), unreal.Vector(v.x, v.y, v.z - 120),
-        32.0, 94.0, TT, True, [], unreal.DrawDebugTrace.NONE, True)
+        32.0, 94.0, TT, True, fol, unreal.DrawDebugTrace.NONE, True)
     for h in (hits or []):
         t = h.to_tuple()
         act = t[9]
@@ -92,11 +120,11 @@ def floor_support(world, p):
     return None
 
 
-def step_block(world, a, b):
+def step_block(world, a, b, fol):
     """Body-height capsule sweep a->b: head-on wall/furniture or ceiling? Returns label or None."""
     va, vb = ue(a, 123.0), ue(b, 123.0)
     hits = unreal.SystemLibrary.capsule_trace_multi(
-        world, va, vb, 32.0, 94.0, TT, True, [], unreal.DrawDebugTrace.NONE, True)
+        world, va, vb, 32.0, 94.0, TT, True, fol, unreal.DrawDebugTrace.NONE, True)
     dx, dy = vb.x - va.x, vb.y - va.y
     L = max(1e-3, math.sqrt(dx * dx + dy * dy))
     dx, dy = dx / L, dy / L
@@ -118,19 +146,27 @@ def step_block(world, a, b):
     return None
 
 
-def walk_route(world, r):
+def walk_route(world, r, fol):
+    if 'helix' in r:
+        try:
+            walk_lines()
+        except FileNotFoundError as e:
+            return {'route': r['name'], 'result': 'missing-lanes', 'desc': r.get('desc', ''),
+                    'mode': 'collision-sweep', 'n_samples': 0, 'n_nofloor': 0,
+                    'nofloor_sample_xyz_bl': [], 'n_block': 0, 'block_actors': {},
+                    'max_z_drop_m': 0.0, 'fell': False, 'stair': True, 'error': str(e)}
     pts = resample(expand(r))
     n_nofloor, n_block, max_drop = 0, 0, 0.0
     block_actors = collections.Counter()
     nofloor_z = []
     stair = 'helix' in r
     for i, p in enumerate(pts):
-        if floor_support(world, p) is None:
+        if floor_support(world, p, fol) is None:
             n_nofloor += 1
             if len(nofloor_z) < 5:
                 nofloor_z.append([round(p[0], 2), round(p[1], 2), round(p[2], 2)])
         if i + 1 < len(pts):
-            lab = step_block(world, p, pts[i + 1])
+            lab = step_block(world, p, pts[i + 1], fol)
             if lab:
                 n_block += 1
                 block_actors[lab] += 1
@@ -157,7 +193,8 @@ def walk_route(world, r):
 def run():
     t0 = time.time()
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
-    results = [walk_route(world, r) for r in ROUTES['routes']]
+    fol = foliage_actors(world)
+    results = [walk_route(world, r, fol) for r in ROUTES['routes']]
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'walk.json'), 'w') as f:
         json.dump(results, f, indent=1)

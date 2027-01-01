@@ -10,7 +10,7 @@ Mode: collision-only capsule sweep in the commandlet. In-game Python driving is 
 | main_ring | reached | 217 | 0 | 0 | 0.00 m | no |
 | lower_ring | reached | 169 | 0 | 0 | 0.00 m | no |
 | main_bays | reached | 526 | 0 | 35 | 0.00 m | no |
-| lower_bays | nofloor | 331 | 2 | 33 | 0.00 m | no |
+| lower_bays | nofloor | 331 | 2 | 34 | 0.00 m | no |
 | sun_deck | reached | 6 | 0 | 0 | 0.00 m | no |
 | egress | reached | 32 | 0 | 4 | 0.00 m | no |
 
@@ -34,7 +34,7 @@ Mode: collision-only capsule sweep in the commandlet. In-game Python driving is 
 - **lower_bays** - nofloor
   - lower ring -> every lower-deck bay (Library, Lounge, Bedroom One, Bedroom Two)
   - no floor at 2/331 samples, e.g. [[6.06, -11.48, -15.37], [6.06, -11.48, -15.37]]
-  - blocked by {'Lower_Deck_-_Circular_Interior_Wall': 7, 'Lower_Deck_-_Bedroom_One_Floor': 5, 'Lower_Deck_-_Lounge_Floor': 5, 'Library_-_Main_Sofa___sofa_03': 5, 'Bedroom_Two_-_Nightstand_1___ClassicNightstand_01': 3}
+  - blocked by {'Lower_Deck_-_Circular_Interior_Wall': 7, 'Library_-_Main_Sofa___sofa_03': 6, 'Lower_Deck_-_Bedroom_One_Floor': 5, 'Lower_Deck_-_Lounge_Floor': 5, 'Bedroom_Two_-_Nightstand_1___ClassicNightstand_01': 3}
 - **sun_deck** - reached
   - sun deck path; only 2 collidable ribbon points measured (validate6/7) - expect NOFLOOR
 - **egress** - reached

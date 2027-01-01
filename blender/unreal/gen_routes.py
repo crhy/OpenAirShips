@@ -96,7 +96,7 @@ out = {
               "Floor plan from validate5/validate9: atrium hole ~10 m radius at (0.924,0.925); "
               "main ring r=16 m solid, lower ring r=12 m solid; bay spurs radial at 22.5-degree "
               "multiples (clear of the 45-degree-multiple gaps on the lower deck)."),
-    "helix_source": "/media/rhy/data/OpenAirShipsUE/Scripts/walk_lines.json",
+    "helix_source": "walk_lines.json",
     "atrium_centre_bl": list(C),
     "spawn_bl": SPAWN,
     "routes": routes,
