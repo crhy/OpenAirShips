@@ -29,7 +29,7 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 638-768
 - 8 FAILURE MODES AND FIXES: 769-801
 - 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1060
+- 10 LESSONS LOG: 824-1071
 
 Read first, by kind of edit:
 
@@ -1058,3 +1058,14 @@ the branch was parked (its changes may still be inherited by the next task).
   renderers on latency and still be useless for a keep-out B-rep pipeline. Full write-up with the
   claim-by-claim verdicts in `docs/research/forma.md`; mesh-level checks stay on
   `Analysis/check_outputs.py`.
+- **xa27 "Our Goal" video remaster — OK.** Issue #27 asks for a remaster of the home-page video
+  (KiYGeuJg4cE): new script, visuals, voice. Offline deliverables written: `vidz/v3-script.md`
+  (script v3 with timing map, shot list, deliverables), `vidz/captions.srt` (104 caption lines at
+  ~148 wpm), and `CurrentModel/CAD Files/SimplifiedSlice/exploded_wedge.py` — builds the 8T bench
+  slice, calls `pieces()` to split it into top_inner / top_outer / middle / bottom_inner /
+  bottom_outer, translates each apart (GAP_Z = 80 mm vertical, GAP_R = 55 mm radial for the outer
+  shell), exports one STEP compound for the scene 9 exploded wedge. Worked: `pieces()` already
+  gives the five named pieces; the exploded view is a translate-and-compound, no new geometry.
+  Differently: Unreal renders (scenes 1, 2, 4–12), voice recording, music and the final edit are
+  rhY's steps (he needs the UE level, a voice actor or ElevenLabs, and a video editor); the repo
+  ships the script, captions, shot list and the exploded wedge STEP, not the finished video.
