@@ -356,10 +356,21 @@ if zm:
     OLD = L.P(247.5, 27.1, -12.209)
     bm = bmesh.new(); bm.from_mesh(zm.data); bm.faces.ensure_lookup_table()
     mw = zm.matrix_world
-    doomed = [f for f in bm.faces
-              if Vector(((mw @ f.calc_center_median()).x - OLD[0],
-                         (mw @ f.calc_center_median()).y - OLD[1], 0)).length < 2.6
-              and -12.209 - 0.05 < (mw @ f.calc_center_median()).z < -12.209 + 1.60]
+
+    def doomed_face(f):
+        c = mw @ f.calc_center_median()
+        if not (-12.209 - 0.05 < c.z < -12.209 + 1.60):
+            return False
+        if Vector((c.x - OLD[0], c.y - OLD[1], 0)).length < 2.6:
+            return True
+        # xa16: also clear the old slab's ends inside the new bar's own footprint
+        # (bearings 252-274, r 20-29), so the flank of the new wrap does not
+        # intersect a leftover piece of the old counter
+        b = math.degrees(math.atan2(c.y - CY, c.x - CX)) % 360
+        r = math.hypot(c.x - CX, c.y - CY)
+        return 252.0 <= b <= 274.0 and 20.0 <= r <= 29.0
+
+    doomed = [f for f in bm.faces if doomed_face(f)]
     if doomed:
         bmesh.ops.delete(bm, geom=doomed, context='FACES')
         bm.to_mesh(zm.data); zm.data.update()

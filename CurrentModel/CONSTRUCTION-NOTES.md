@@ -29,7 +29,7 @@ Everything below is measured unless it says otherwise, and the task that measure
 - 7 BUILD AND CHECK WORKFLOW: 638-768
 - 8 FAILURE MODES AND FIXES: 769-801
 - 9 rhY's REVIEW HISTORY: 802-823
-- 10 LESSONS LOG: 824-1060
+- 10 LESSONS LOG: 824-1079
 
 Read first, by kind of edit:
 
@@ -1058,3 +1058,22 @@ the branch was parked (its changes may still be inherited by the next task).
   renderers on latency and still be useless for a keep-out B-rep pipeline. Full write-up with the
   claim-by-claim verdicts in `docs/research/forma.md`; mesh-level checks stay on
   `Analysis/check_outputs.py`.
+- **xa16 bar design — OK.** Issue #16's two wrap bars had never been built on the live lineage:
+  the master at task time (xa17 kitchens) still carried the September bar-lounge furniture
+  (sofa, green chair, ottoman, coffee table, three polyhaven stools, bottles, glasses) and the
+  old 231-261 deg counter slab inside the 'Bar Lounge' zone mesh, with no wrap bar, shelving,
+  foot rail or lower bar. Ran rhY's `blender/build_bars.py` against it: cut the old counter out
+  of the zone mesh (159 faces, including both slab ends inside the new bar's footprint), then
+  built both bars — main floor nose r 23.30 with the run out to the window end r 27.60, 22 mm
+  blades coved into the pipe, three shelf tiers hugging the pipe at each tier's own height,
+  brass foot rail 150 mm off the pipe, six solid-white stools, 21 shelf items; lower-deck bar
+  nose r 16.93 along the inclined duct, 38 shelf items, six stools on the persian runner. All
+  12 new meshes: 0 non-manifold, 0 zero-area, 0 loose verts. Saved AirShip - xa16 bar.blend,
+  CURRENT updated; `blender/render_bars_xa16.py` verified the objects (old furniture gone,
+  stools on the floor, no old faces left in the new footprint) and rendered four CPU views
+  (luminance 155-200 of 255). Worked: build_bars.py measures everything by raycast, so it
+  adapted to the live geometry unchanged. Differently: the script's clear-all rule deletes the
+  zone's sofa/chair/ottoman/coffee table with the old bar — rhY's design, recorded so a later
+  task does not "restore" them by accident; and the save needs ~1.2 G free — /media/rhy/data
+  was down to 970 M and the first rebuild's save failed until the earlier build's blend was
+  deleted. The four renders await rhY/Claude's visual check (this model cannot see images).

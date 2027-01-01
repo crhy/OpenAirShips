@@ -70,6 +70,12 @@ if zm:
                if Vector(((mw @ f.center).x - OLD[0], (mw @ f.center).y - OLD[1], 0)).length < 2.6
                and MF - 0.05 < (mw @ f.center).z < MF + 1.60)
     CHECKS['old_counter_faces_left'] = near
+    CHECKS['old_faces_in_new_footprint'] = sum(
+        1 for f in zm.data.polygons
+        if MF - 0.05 < (mw @ f.center).z < MF + 1.60
+        and 252.0 <= math.degrees(math.atan2((mw @ f.center).y - C.y,
+                                             (mw @ f.center).x - C.x)) % 360 <= 274.0
+        and 20.0 <= math.hypot((mw @ f.center).x - C.x, (mw @ f.center).y - C.y) <= 29.0)
 else:
     CHECKS['old_counter_faces_left'] = 'no Bar Lounge mesh'
 
@@ -113,7 +119,7 @@ for name, eye, tgt, lens in SHOTS:
     bpy.ops.render.render(write_still=True)
     img = bpy.data.images.load(path, check_existing=False)
     px = img.pixels[:]
-    lum[name] = round(sum(px[0::4]) / (len(px) // 4), 1)
+    lum[name] = round(sum(px[0::4]) * 255 / (len(px) // 4), 1)
     bpy.data.images.remove(img)
     print('  done', name, 'luminance', lum[name], flush=True)
 
