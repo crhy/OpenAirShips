@@ -102,8 +102,6 @@ for k in range(60):
     plant('XA37 Template - Palm',CX+r*math.cos(a),CY+r*math.sin(a),random.uniform(9,14))
 print('XA37 planted',counters,'valley scatter',placed,'understorey',under)
 print('XA37 template heights',{k:round(v['h'],1) for k,v in T.items()})
-bpy.ops.wm.save_as_mainfile(filepath=ROOT+'AirShip - xa37 dense valley jungle.blend')
-print('XA37 saved',ROOT+'AirShip - xa37 dense valley jungle.blend')
 OUT='/home/rhy/strata-fleet/worktrees/xa37-openairships-the-plants-for-our-unreal-level/CurrentModel/Analysis/build/xa37/views'
 import os
 os.makedirs(OUT,exist_ok=True)
@@ -123,3 +121,5 @@ for name,loc,tgt,lens in SHOTS:
     sc.render.filepath=os.path.join(OUT,name+'.png')
     bpy.ops.render.render(write_still=True)
     print('XA37 rendered',name)
+bpy.ops.wm.save_as_mainfile(filepath=ROOT+'AirShip - xa37 dense valley jungle.blend',compress=True)
+print('XA37 saved',ROOT+'AirShip - xa37 dense valley jungle.blend')
