@@ -348,9 +348,41 @@ def build_bar(pfx, Z, axis_bearing, flank_from, r_window, col_name, lounge_side=
     return res
 
 
+# xa16: cut the old 247.5-deg counter slab out of the zone mesh before the new
+# bars go up (same cut build_bar_issue16.py made, kept so the old counter does
+# not survive next to the new wrap).
+zm = bpy.data.objects.get('Bar Lounge')
+if zm:
+    OLD = L.P(247.5, 27.1, -12.209)
+    bm = bmesh.new(); bm.from_mesh(zm.data); bm.faces.ensure_lookup_table()
+    mw = zm.matrix_world
+    doomed = [f for f in bm.faces
+              if Vector(((mw @ f.calc_center_median()).x - OLD[0],
+                         (mw @ f.calc_center_median()).y - OLD[1], 0)).length < 2.6
+              and -12.209 - 0.05 < (mw @ f.calc_center_median()).z < -12.209 + 1.60]
+    if doomed:
+        bmesh.ops.delete(bm, geom=doomed, context='FACES')
+        bm.to_mesh(zm.data); zm.data.update()
+    R['old_counter_faces_cut'] = len(doomed)
+    bm.free()
+
 R['lower'] = build_bar('Lower Bar - ', -15.3934+0.020, 135.0, 25.4, 26.6, 'Lounge', lounge_side=-1)
 R['main']  = build_bar('Bar - ',       -12.209,        270.0, 27.6, 28.8, '06 - Bar Lounge', lounge_side=-1)
 bpy.context.view_layer.update()
-with open(ROOT+'recovery_review/bars.json','w') as f: json.dump(R,f,indent=1)
-bpy.ops.wm.save_as_mainfile(filepath=ROOT+'AirShip - Structural Complete.blend')
-print('BARS OK', json.dumps(R))
+
+# xa16: health of every new bar mesh (built objects only; polyhaven children excluded)
+def mesh_health(o):
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    h = {'verts': len(o.data.vertices), 'faces': len(o.data.polygons),
+         'nonmanifold': sum(1 for e in bm.edges if not e.is_manifold),
+         'zero_area': sum(1 for f in bm.faces if f.calc_area() < 1e-9),
+         'loose_verts': sum(1 for v in bm.verts if not v.link_edges)}
+    bm.free()
+    return h
+R['health'] = {o.name: mesh_health(o) for o in bpy.data.objects
+               if o.type == 'MESH' and '|' not in o.name
+               and o.name.startswith(('Bar - ', 'Lower Bar - '))}
+
+with open(ROOT+'recovery_review/bars_xa16.json','w') as f: json.dump(R,f,indent=1)
+bpy.ops.wm.save_as_mainfile(filepath=ROOT+'AirShip - xa16 bar.blend')
+print('BARS XA16 OK', json.dumps(R))
